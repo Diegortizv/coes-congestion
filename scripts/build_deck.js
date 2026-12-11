@@ -107,38 +107,26 @@ s.addTable([[hdr("#"), hdr("Pregunta"), hdr("Dónde se responde en el dashboard"
 s.addNotes("Persona 1. Las preguntas salen del negocio: quien planifica la transmisión quiere saber cuánto cuesta no construir a tiempo, dónde y cuándo.");
 
 // ---------- 6. Maqueta exploratorio ----------
+// Las maquetas se dibujan con matplotlib: scripts/build_maquetas.py -> docs/img/
+const MAQ = (n) => path.join(__dirname, "..", "docs", "img", n + ".png");
 pres.addSection({ title: "Maqueta" });
 s = contenido("Maqueta del dashboard exploratorio: cada visual responde una pregunta", "Maqueta");
-const wf = (x, y, w, h, t, q, rojo) => {
-  box(s, x, y, w, h, rojo ? "FCEBEB" : CLARO, rojo ? ROJO : BORDE);
-  tb(s, q, { x: x + 0.12, y: y + 0.1, w: w - 0.24, h: 0.3, fontSize: 12, bold: true, color: ROJO });
-  tb(s, t, { x: x + 0.12, y: y + 0.4, w: w - 0.24, h: h - 0.5, fontSize: 13, color: FOCO });
-};
-wf(0.6, 1.45, 6.0, 0.7, "Título: ¿Dónde y cuándo se congestiona la red?", "Encabezado");
-wf(6.75, 1.45, 3.6, 0.7, "Filtro por año", "Filtro");
-wf(10.5, 1.45, 2.2, 0.7, "Filtro por corredor", "Filtro");
-[["Horas con congestión", "P1"], ["Brecha de precios", "P3"], ["Precio en Lima", "P3"], ["Fallas red troncal", "P4"], ["Sobrecosto del norte", "P3"]]
-  .forEach(([t, q], i) => wf(0.6 + i * 2.44, 2.3, 2.3, 0.95, "Tarjeta: " + t, q, i === 4));
-wf(0.6, 3.4, 7.2, 1.55, "Columnas por mes: horas con congestión; 2025–2026 en rojo", "P1 · P6");
-wf(7.95, 3.4, 4.75, 1.55, "Barras horizontales: barras clave más congestionadas, color = corredor", "P2");
-wf(0.6, 5.1, 4.75, 1.4, "Columnas apiladas: MW de centrales nuevas por año y tipo", "P5");
-wf(5.5, 5.1, 7.2, 1.4, "Mapa de calor: congestión por barra clave y hora del día", "P6");
-tb(s, "Páginas de apoyo: 2. Detalle por barra (P2) y 3. Fallas y congestión (P4).", { x: 0.6, y: 6.65, w: 11.5, h: 0.35, fontSize: 13, color: GRIS });
-s.addNotes("Persona 1. La maqueta se dibujó antes de construir: cada caja dice qué pregunta responde. Rojo = la cifra del problema.");
+s.addImage({ path: MAQ("maqueta_exploratorio"), x: 1.0, y: 1.35, w: 11.34, h: 5.2,
+  altText: "Maqueta del dashboard exploratorio: encabezado con filtros de año y corredor, cinco tarjetas (P1, P3, P4), horas con congestión por mes (P1, P6), barras clave (P2), MW nuevos por año (P5) y mapa de calor por hora (P6)." });
+tb(s, "Cada caja lleva la pregunta que responde (P1 a P6). Páginas de apoyo: 2. Detalle por barra (P2) y 3. Fallas y congestión (P4).", { x: 1.0, y: 6.65, w: 11.5, h: 0.35, fontSize: 13, color: GRIS });
+s.addNotes("Persona 1. La maqueta se dibujó antes de construir: cada caja dice qué pregunta responde (las píldoras rojas). Las formas de los gráficos son ilustrativas. Rojo = la cifra del problema.");
 
 // ---------- 7. Maqueta hallazgos y storytelling ----------
 s = contenido("Maqueta de los hallazgos y del dashboard aclaratorio", "Maqueta");
-tb(s, "Página de hallazgo (H1 a H5, misma estructura)", { x: 0.6, y: 1.4, w: 6, h: 0.4, fontSize: 16, bold: true });
-wf(0.6, 1.9, 6.1, 0.7, "Título que ya dice la conclusión", "HALLAZGO n DE 5");
-[0, 1, 2].forEach((i) => wf(0.6 + i * 1.47, 2.75, 1.37, 0.85, "Tarjeta", "Cifra", i === 2));
-wf(0.6, 3.75, 4.3, 1.5, "Gráfico principal", "Responde la pregunta");
-wf(0.6, 5.4, 4.3, 1.1, "Gráfico de detalle", "Cuándo o dónde");
-wf(5.05, 2.75, 1.65, 3.75, "Panel guía: qué muestra, cómo leerlo, cifra, defensa, limitación", "Apoyo");
-tb(s, "Dashboard aclaratorio (storytelling)", { x: 7.2, y: 1.4, w: 5.5, h: 0.4, fontSize: 16, bold: true });
-wf(7.2, 1.9, 5.5, 0.9, "Acción + cifra: «Acelerar la transmisión hacia el norte: S/ 298 M en 2026»", "Mensaje", true);
-wf(7.2, 2.95, 1.9, 3.55, "Cifras clave en rojo y texto breve", "Contexto");
-wf(9.25, 2.95, 3.45, 3.55, "Un solo gráfico: sobrecosto mensual del norte, años previos en gris, 2026 en rojo, anotación del pico", "Gráfico", true);
-s.addNotes("Persona 1 (o 5 al cierre). Mostrar que la estructura se repite para que el público no se pierda.");
+tb(s, "Página de hallazgo (H1 a H5, misma estructura)", { x: 0.96, y: 1.4, w: 5.6, h: 0.4, fontSize: 16, bold: true });
+s.addImage({ path: MAQ("maqueta_hallazgo"), x: 0.96, y: 1.85, w: 5.62, h: 4.45,
+  altText: "Maqueta de página de hallazgo: título con la conclusión, tres tarjetas, gráfico principal, gráfico de detalle y panel guía." });
+tb(s, "Dashboard aclaratorio (storytelling)", { x: 6.98, y: 1.4, w: 5.4, h: 0.4, fontSize: 16, bold: true });
+s.addImage({ path: MAQ("maqueta_aclaratorio"), x: 6.98, y: 1.85, w: 5.39, h: 4.45,
+  altText: "Maqueta del dashboard aclaratorio: mensaje y acción arriba, cifras clave en rojo y un solo gráfico del sobrecosto mensual del norte con 2026 en rojo y el pico anotado." });
+tb(s, "El público no se pierde: la estructura se repite en las cinco páginas.", { x: 0.96, y: 6.45, w: 5.6, h: 0.4, fontSize: 13, color: GRIS });
+tb(s, "Pasos: 1 Mensaje · 2 Gráfico adecuado · 3 Sin desorden · 4 Atención", { x: 6.98, y: 6.45, w: 5.4, h: 0.4, fontSize: 13, color: GRIS });
+s.addNotes("Persona 1 (o 5 al cierre). Mostrar que la estructura se repite para que el público no se pierda. En el aclaratorio, los círculos numerados son los 4 pasos del storytelling.");
 
 // ---------- 8. Dashboard exploratorio ----------
 pres.addSection({ title: "Dashboards" });

@@ -21,6 +21,10 @@ La rúbrica pide que cada gráfico responda una pregunta y que cada pregunta ten
 
 ## Maqueta del dashboard exploratorio
 
+![Maqueta del dashboard exploratorio: cada visual lleva la pregunta que responde](img/maqueta_exploratorio.png)
+
+Las maquetas se dibujan con matplotlib (`scripts/build_maquetas.py`). Las formas de los gráficos son ilustrativas: una maqueta se hace antes de tener los datos.
+
 - Encabezado con la pregunta "¿Dónde y cuándo se congestiona la red?" y filtros de año y corredor en una fila.
 - Fila de 5 tarjetas: horas con congestión (P1), brecha de precios (P3), costo marginal en Lima (P3), fallas en la red troncal (P4), pagado de más por el norte (P3, en rojo).
 - Centro: horas por mes con 2025–2026 en rojo (P1, P6) y barras clave más congestionadas (P2).
@@ -29,9 +33,13 @@ La rúbrica pide que cada gráfico responda una pregunta y que cada pregunta ten
 
 ## Maqueta de las páginas de hallazgo (H1 a H5)
 
+![Maqueta de una página de hallazgo](img/maqueta_hallazgo.png)
+
 Misma estructura en todas: título que ya dice la conclusión, tres tarjetas con las cifras, un gráfico principal que responde la pregunta, un gráfico de detalle (cuándo o dónde) y un panel guía con qué muestra, cómo leerlo, la cifra, cómo defenderlo y la limitación.
 
 ## Dashboard aclaratorio (storytelling): los 4 pasos
+
+![Maqueta del dashboard aclaratorio con los 4 pasos numerados](img/maqueta_aclaratorio.png)
 
 | Paso | Cómo se aplica en la página Cierre |
 |---|---|

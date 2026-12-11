@@ -5,7 +5,7 @@
     "x": 1640,
     "y": 24,
     "z": 3000,
-    "height": 88,
+    "height": 96,
     "width": 248,
     "tabOrder": 3000
   },
@@ -143,7 +143,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E6E6E6'"
+                      "Value": "'#E3E6EA'"
                     }
                   }
                 }
@@ -159,7 +159,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "4D"
+                  "Value": "8D"
                 }
               }
             }

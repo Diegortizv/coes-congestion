@@ -3,9 +3,9 @@
   "name": "1cda85e68986c83cfc59",
   "position": {
     "x": 48,
-    "y": 40,
+    "y": 32,
     "z": 1000,
-    "height": 120,
+    "height": 104,
     "width": 1824,
     "tabOrder": 1000
   },
@@ -16,6 +16,19 @@
         {
           "properties": {
             "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "CIERRE · LA RECOMENDACIÓN",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "10pt",
+                      "color": "#C0392B"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              },
               {
                 "textRuns": [
                   {
@@ -31,7 +44,7 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "20pt",
-                      "color": "#666666"
+                      "color": "#5C6670"
                     }
                   },
                   {
@@ -47,7 +60,7 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "20pt",
-                      "color": "#666666"
+                      "color": "#5C6670"
                     }
                   }
                 ],
@@ -87,7 +100,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E6E6E6'"
+                      "Value": "'#E3E6EA'"
                     }
                   }
                 }
@@ -103,7 +116,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "4D"
+                  "Value": "8D"
                 }
               }
             }

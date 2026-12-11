@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "67268b5726dbb0163589",
   "position": {
-    "x": 32,
-    "y": 872,
+    "x": 1536,
+    "y": 136,
     "z": 8000,
-    "height": 168,
-    "width": 360,
+    "height": 136,
+    "width": 352,
     "tabOrder": 8000
   },
   "visual": {
@@ -40,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "28D"
+                  "Value": "30D"
                 }
               }
             },
@@ -152,7 +152,32 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Left'"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#EC4647'"
+                    }
+                  }
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
                 }
               }
             }
@@ -210,7 +235,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#C0392B'"
+                      "Value": "'#E3E6EA'"
                     }
                   }
                 }
@@ -226,7 +251,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "4D"
+                  "Value": "8D"
                 }
               }
             }
@@ -299,7 +324,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'KPI: Pagado de más por el norte (millones S/).'"
+                  "Value": "'KPI: Pagado de más por el norte (M S/). Estimado: congestión en Trujillo 220 kV × energía del norte'"
                 }
               }
             }
@@ -319,7 +344,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Pagado de más por el norte (millones S/)'"
+                  "Value": "'Pagado de más por el norte (M S/)'"
                 }
               }
             },
@@ -371,7 +396,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Estimado: congestión en Trujillo 220 kV × energía del área norte'"
+                  "Value": "'Estimado: congestión en Trujillo 220 kV × energía del norte'"
                 }
               }
             },
@@ -387,7 +412,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#666666'"
+                      "Value": "'#5C6670'"
                     }
                   }
                 }

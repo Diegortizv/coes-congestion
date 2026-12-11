@@ -5,8 +5,8 @@
     "x": 32,
     "y": 136,
     "z": 4000,
-    "height": 168,
-    "width": 360,
+    "height": 136,
+    "width": 352,
     "tabOrder": 4000
   },
   "visual": {
@@ -40,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "28D"
+                  "Value": "30D"
                 }
               }
             },
@@ -152,7 +152,32 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Left'"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#EC4647'"
+                    }
+                  }
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
                 }
               }
             }
@@ -210,7 +235,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#C0392B'"
+                      "Value": "'#E3E6EA'"
                     }
                   }
                 }
@@ -226,7 +251,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "4D"
+                  "Value": "8D"
                 }
               }
             }
@@ -299,7 +324,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'KPI: Horas con congestión.'"
+                  "Value": "'KPI: Horas con congestión. Medias horas con alguna barra congestionada (≥ 1 S/./MWh), sumadas'"
                 }
               }
             }
@@ -371,7 +396,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Medias horas en que alguna barra tuvo congestión ≥ 1 S/./MWh, sumadas'"
+                  "Value": "'Medias horas con alguna barra congestionada (≥ 1 S/./MWh), sumadas'"
                 }
               }
             },
@@ -387,7 +412,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#666666'"
+                      "Value": "'#5C6670'"
                     }
                   }
                 }

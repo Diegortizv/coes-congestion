@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "34b740ce7a3e880c35b4",
   "position": {
-    "x": 32,
-    "y": 504,
+    "x": 784,
+    "y": 136,
     "z": 6000,
-    "height": 168,
-    "width": 360,
+    "height": 136,
+    "width": 352,
     "tabOrder": 6000
   },
   "visual": {
@@ -40,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "28D"
+                  "Value": "30D"
                 }
               }
             },
@@ -152,7 +152,32 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Left'"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#2F3E4E'"
+                    }
+                  }
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
                 }
               }
             }
@@ -210,7 +235,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#2F3E4E'"
+                      "Value": "'#E3E6EA'"
                     }
                   }
                 }
@@ -226,7 +251,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "4D"
+                  "Value": "8D"
                 }
               }
             }
@@ -299,7 +324,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'KPI: Costo marginal en Lima (S/./MWh).'"
+                  "Value": "'KPI: Costo marginal en Lima (S/./MWh). Promedio en Santa Rosa 220 kV, barra de referencia'"
                 }
               }
             }
@@ -387,7 +412,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#666666'"
+                      "Value": "'#5C6670'"
                     }
                   }
                 }

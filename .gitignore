@@ -6,3 +6,11 @@ _chunks/
 # Power BI: caché local y ajustes de usuario
 powerbi/**/.pbi/localSettings.json
 powerbi/**/.pbi/cache.abf
+
+# Paquete para el equipo (pbix con datos incluidos)
+entrega/*.pbix
+
+# pbix local con datos (se reparte aparte) y material del curso
+powerbi/*.pbix
+rubrica/
+~$*

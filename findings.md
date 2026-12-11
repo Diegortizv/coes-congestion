@@ -76,7 +76,15 @@ Costo marginal promedio en Santa Rosa 220 kV (Lima), S/./MWh: 34 (2020), 69 (202
 
 **Limitación.** No se analizaron aquí las causas del nivel de precios (hidrología, gas, combustibles).
 
+## Pregunta 4: las fallas no explican el pico de 2026
+
+Fallas en la red troncal (desconexiones y recierres en equipos de 220 kV o más) frente a horas con congestión, por mes,
+2020–2026: la correlación mensual es 0,02 (0,01 desde 2023). En mayo–junio de 2026, el pico de congestión (355 horas),
+hubo 27 fallas, frente a 95 en enero–febrero. La congestión de 2026 es un problema de capacidad, no de fallas.
+
+**Limitación.** Cruce mensual; no se cruzó media hora a media hora.
+
 ## Preguntas abiertas
 
-- ¿Coinciden las fallas en líneas troncales con los episodios de congestión? (los eventos están cargados; falta el cruce).
+- ¿Una falla puntual causa congestión en las horas siguientes? (requiere cruzar eventos y congestión por media hora).
 - Fechas planificadas frente a reales para más obras de transmisión.

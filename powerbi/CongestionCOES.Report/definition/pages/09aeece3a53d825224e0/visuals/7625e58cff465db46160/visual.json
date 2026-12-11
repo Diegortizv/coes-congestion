@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "7625e58cff465db46160",
   "position": {
-    "x": 416,
-    "y": 136,
+    "x": 32,
+    "y": 296,
     "z": 9000,
-    "height": 440,
-    "width": 880,
+    "height": 360,
+    "width": 1088,
     "tabOrder": 9000
   },
   "visual": {
@@ -47,6 +47,25 @@
               },
               "queryRef": "Metricas.Horas con Congestión",
               "nativeQueryRef": "Horas con Congestión"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cmg_mes_sistema"
+                    }
+                  },
+                  "Property": "periodo"
+                }
+              },
+              "queryRef": "cmg_mes_sistema.periodo",
+              "nativeQueryRef": "periodo",
+              "displayName": "Periodo"
             }
           ]
         },
@@ -106,17 +125,84 @@
       "dataPoint": [
         {
           "properties": {
-            "defaultColor": {
+            "fill": {
               "solid": {
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#2F3E4E'"
+                      "Value": "'#A9B4BF'"
                     }
                   }
                 }
               }
             }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "cmg_mes_sistema"
+                          }
+                        },
+                        "Property": "periodo"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'2020–2024'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#EC4647'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "cmg_mes_sistema"
+                          }
+                        },
+                        "Property": "periodo"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'2025–2026'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
           }
         }
       ],
@@ -142,7 +228,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#666666'"
+                      "Value": "'#5C6670'"
                     }
                   }
                 }
@@ -187,7 +273,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#666666'"
+                      "Value": "'#5C6670'"
                     }
                   }
                 }
@@ -212,7 +298,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E6E6E6'"
+                      "Value": "'#E3E6EA'"
                     }
                   }
                 }
@@ -232,6 +318,38 @@
         {
           "properties": {
             "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#5C6670'"
+                    }
+                  }
+                }
+              }
+            },
+            "showTitle": {
               "expr": {
                 "Literal": {
                   "Value": "false"
@@ -302,7 +420,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E6E6E6'"
+                      "Value": "'#E3E6EA'"
                     }
                   }
                 }
@@ -318,7 +436,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "4D"
+                  "Value": "8D"
                 }
               }
             }
@@ -391,7 +509,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Columnas de horas con congestión por mes de 2020 a 2026.'"
+                  "Value": "'Columnas de horas con congestión por mes de 2020 a 2026; 2025 y 2026 en rojo.'"
                 }
               }
             }
@@ -463,7 +581,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Horas con congestión significativa por mes. Bajó en 2022–2023 y desde 2024 vuelve a subir.'"
+                  "Value": "'Horas con congestión significativa por mes. Bajó en 2022–2023; en rojo, 2025–2026, cuando vuelve con fuerza.'"
                 }
               }
             },
@@ -479,7 +597,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#666666'"
+                      "Value": "'#5C6670'"
                     }
                   }
                 }

@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "6f6f68514f869e67a857",
   "position": {
-    "x": 416,
-    "y": 560,
-    "z": 5000,
-    "height": 488,
-    "width": 1472,
-    "tabOrder": 5000
+    "x": 392,
+    "y": 672,
+    "z": 9000,
+    "height": 376,
+    "width": 1496,
+    "tabOrder": 9000
   },
   "visual": {
     "visualType": "tableEx",
@@ -357,7 +357,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E6E6E6'"
+                      "Value": "'#E3E6EA'"
                     }
                   }
                 }
@@ -373,7 +373,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "4D"
+                  "Value": "8D"
                 }
               }
             }
@@ -518,7 +518,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'S/./MWh salvo horas y porcentaje.'"
+                  "Value": "'S/./MWh salvo horas y porcentaje. Más oscuro = más horas con congestión.'"
                 }
               }
             },
@@ -534,7 +534,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#666666'"
+                      "Value": "'#5C6670'"
                     }
                   }
                 }

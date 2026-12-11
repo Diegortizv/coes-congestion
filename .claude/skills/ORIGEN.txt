@@ -1,0 +1,2 @@
+8f482d7 2026-12-10
+microsoft/skills-for-fabric plugins/powerbi-authoring v0.3.25

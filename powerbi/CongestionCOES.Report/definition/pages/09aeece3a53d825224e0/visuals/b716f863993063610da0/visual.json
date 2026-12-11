@@ -5,7 +5,7 @@
     "x": 32,
     "y": 24,
     "z": 1000,
-    "height": 88,
+    "height": 96,
     "width": 1000,
     "tabOrder": 1000
   },
@@ -32,11 +32,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Costos marginales del COES cada 30 minutos, 2020–2026. Cuando una línea no da abasto, la energía barata queda atrapada y otras zonas pagan más.",
+                    "value": "Costos marginales del COES cada 30 minutos, 2020–2026. Cuando una línea no da abasto, la energía barata queda atrapada y otras zonas pagan más. Filtra por año o corredor.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11pt",
-                      "color": "#666666"
+                      "color": "#5C6670"
                     }
                   }
                 ],
@@ -76,7 +76,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E6E6E6'"
+                      "Value": "'#E3E6EA'"
                     }
                   }
                 }
@@ -92,7 +92,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "4D"
+                  "Value": "8D"
                 }
               }
             }

@@ -11,7 +11,7 @@
       "type": "SharedResources"
     },
     "customTheme": {
-      "name": "COESCongestion-4b33f60b.json",
+      "name": "COESCongestion-a8bfb800.json",
       "reportVersionAtImport": {
         "visual": "2.11.0",
         "report": "3.4.0",
@@ -40,8 +40,8 @@
       "type": "RegisteredResources",
       "items": [
         {
-          "name": "COESCongestion-4b33f60b.json",
-          "path": "COESCongestion-4b33f60b.json",
+          "name": "COESCongestion-a8bfb800.json",
+          "path": "COESCongestion-a8bfb800.json",
           "type": "CustomTheme"
         }
       ]

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "CongestionCOES"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "1d174b90-455b-59bb-ac55-bc7dafb2d294"
+  }
+}

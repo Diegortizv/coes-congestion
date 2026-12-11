@@ -36,7 +36,9 @@ SCH_REPORT = f"{SCH}/report/3.3.0/schema.json"
 W, H = 1920, 1080
 
 # ---------------------------------------------------------------- colores (mismos que el notebook)
-TXT1, TXT2, BORDE, PANEL = "#191919", "#666666", "#E6E6E6", "#F7F8FA"
+TXT1, TXT2, BORDE, PANEL = "#191919", "#5C6670", "#E3E6EA", "#FFFFFF"
+FONDO_PAGINA = "#F3F4F6"   # lienzo gris claro: las tarjetas blancas se separan solas del fondo
+RADIO = 8
 PIZARRA = estilo.SERIE_MEDIDA.upper()        # medida sola (N Eventos, MW, ...)
 FOCO, CONTEXTO = "#2F3E4E", "#C8CDD2"        # pizarra oscura (fallas) y gris de contexto
 NOMBRE_TEC = {"línea": "Línea de transmisión", "C.H.": "Central hidroeléctrica", "S.E.": "Subestación",
@@ -127,7 +129,7 @@ def contenedor(titulo: str | None, subtitulo: "str | F | None", alt: str, *, bor
     vco = {
         "background": ([props(show=lit(True), color=color(fondo), transparency=lit(0))] if fondo
                        else [props(show=lit(False))]),
-        "border": [props(show=lit(borde), color=color(BORDE), width=lit(1), radius=lit(4))],
+        "border": [props(show=lit(borde), color=color(BORDE), width=lit(1), radius=lit(RADIO))],
         "padding": [props(top=lit(padding), bottom=lit(padding), left=lit(padding), right=lit(padding))],
         "visualHeader": [props(show=lit(False))],
         "dropShadow": [props(show=lit(False))],
@@ -291,17 +293,18 @@ def tarjeta(medida: F, etiqueta: str, detalle: "str | F", acento: str, alt: str)
     """KPI: título = etiqueta, subtítulo = detalle (texto fijo o medida de texto) y el valor grande."""
     sel = {"id": "default"}
     objetos = {
-        "value": [{"properties": {"fontSize": lit(28), "fontColor": color(TXT1), "bold": lit(True),
+        "value": [{"properties": {"fontSize": lit(30), "fontColor": color(TXT1), "bold": lit(True),
                                   "labelDisplayUnits": lit(1), "horizontalAlignment": lit("left")},
                    "selector": sel}],
         "label": [{"properties": {"show": lit(False)}, "selector": sel}],
         "padding": [{"properties": {"paddingUniform": lit(4)}, "selector": sel}],
         "layout": [{"properties": {"paddingUniform": lit(0)}, "selector": sel}],
         "outline": [{"properties": {"show": lit(False)}, "selector": sel}],
-        "accentBar": [{"properties": {"show": lit(False)}, "selector": sel}],
+        # firma visual: barra de acento a la izquierda (rojo = el problema; pizarra = contexto)
+        "accentBar": [{"properties": {"show": lit(True), "position": lit("Left"), "color": color(acento),
+                                      "width": lit(6)}, "selector": sel}],
     }
     vco = contenedor(etiqueta, detalle, alt, padding=12, tam_titulo=11)
-    vco["border"] = [props(show=lit(True), color=color(acento), width=lit(1), radius=lit(4))]
     return {"visualType": "cardVisual", "query": {"queryState": {"Data": {"projections": [medida.proy()]}}},
             "objects": objetos, "visualContainerObjects": vco}
 
@@ -330,13 +333,13 @@ def formato_tabla() -> dict:
 
 
 def matriz(filas: F, columnas: F, valor: F, *, titulo: str, subtitulo: str, alt: str,
-           filtros: list[dict] | None = None) -> dict:
+           filtros: list[dict] | None = None, ancho_col: int = 64) -> dict:
     objetos = formato_tabla()
     objetos["rowHeaders"] = [props(fontSize=lit(10), fontColor=color(TXT1))]
     # sin totales: la matriz compara celdas; el total de cada causa ya está en "¿Por qué ocurren?"
     objetos["subTotals"] = [props(rowSubtotals=lit(False), columnSubtotals=lit(False))]
     objetos["columnHeaders"][0]["properties"]["autoSizeColumnWidth"] = lit(False)
-    objetos["columnHeaders"][0]["properties"]["defaultColumnWidth"] = lit(64)
+    objetos["columnHeaders"][0]["properties"]["defaultColumnWidth"] = lit(ancho_col)
     objetos["values"].append(gradiente(valor))
     v = {"visualType": "pivotTable",
          "query": {"queryState": {"Rows": {"projections": [filas.proy()]},
@@ -404,7 +407,7 @@ def tema() -> dict:
         },
         "visualStyles": {
             "*": {"*": {
-                "border": [{"show": True, "color": plano(BORDE), "width": 1, "radius": 4}],
+                "border": [{"show": True, "color": plano(BORDE), "width": 1, "radius": RADIO}],
                 "dropShadow": [{"show": False}],
                 "padding": [{"top": 12, "bottom": 12, "left": 12, "right": 12}],
                 "visualHeader": [{"show": False}],
@@ -413,8 +416,8 @@ def tema() -> dict:
                 "categoryAxis": [ejes_tema], "valueAxis": [ejes_tema],
                 "legend": [{"fontSize": 10, "labelColor": plano(TXT2), "showTitle": False}],
             }},
-            "page": {"*": {"background": [{"color": plano("#FFFFFF"), "transparency": 0}],
-                           "outspace": [{"color": plano("#FFFFFF"), "transparency": 0}]}},
+            "page": {"*": {"background": [{"color": plano(FONDO_PAGINA), "transparency": 0}],
+                           "outspace": [{"color": plano(FONDO_PAGINA), "transparency": 0}]}},
             "tableEx": tabla_tema, "pivotTable": tabla_tema,
             "cardVisual": {"*": {"value": [{"bold": True, "$id": "default"}],
                                  "label": [{"show": True, "$id": "default"}]}},

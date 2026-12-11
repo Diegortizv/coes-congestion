@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "cc83cef535bf13bade5a",
   "position": {
-    "x": 1320,
-    "y": 136,
+    "x": 1144,
+    "y": 296,
     "z": 10000,
-    "height": 440,
-    "width": 600,
+    "height": 360,
+    "width": 744,
     "tabOrder": 10000
   },
   "visual": {
@@ -99,130 +99,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#2F3E4E'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dim_barra"
-                          }
-                        },
-                        "Property": "corredor"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Lima y centro'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#C0392B'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dim_barra"
-                          }
-                        },
-                        "Property": "corredor"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Costa Ica–Marcona'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#7A8B9B'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "dim_barra"
-                          }
-                        },
-                        "Property": "corredor"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Sur'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#A9B4BF'"
+                      "Value": "'#EC4647'"
                     }
                   }
                 }
@@ -263,7 +140,130 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D5DBE0'"
+                      "Value": "'#257DE0'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_barra"
+                          }
+                        },
+                        "Property": "corredor"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Lima y centro'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F47230'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_barra"
+                          }
+                        },
+                        "Property": "corredor"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Costa Ica–Marcona'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#00B894'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_barra"
+                          }
+                        },
+                        "Property": "corredor"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Sur'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#6A4CE2'"
                     }
                   }
                 }
@@ -304,7 +304,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E6E6E6'"
+                      "Value": "'#8C8C8C'"
                     }
                   }
                 }
@@ -361,7 +361,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#666666'"
+                      "Value": "'#5C6670'"
                     }
                   }
                 }
@@ -406,7 +406,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#666666'"
+                      "Value": "'#5C6670'"
                     }
                   }
                 }
@@ -431,7 +431,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E6E6E6'"
+                      "Value": "'#E3E6EA'"
                     }
                   }
                 }
@@ -476,7 +476,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#666666'"
+                      "Value": "'#5C6670'"
                     }
                   }
                 }
@@ -571,7 +571,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E6E6E6'"
+                      "Value": "'#E3E6EA'"
                     }
                   }
                 }
@@ -587,7 +587,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "4D"
+                  "Value": "8D"
                 }
               }
             }
@@ -660,7 +660,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Barras horizontales de horas con congestión por barra.'"
+                  "Value": "'Barras horizontales de intensidad de congestión por barra clave, coloreadas por corredor.'"
                 }
               }
             }
@@ -732,7 +732,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cuánto mueve la congestión el precio de cada barra clave (promedio, S/./MWh, en valor absoluto). Color = corredor.'"
+                  "Value": "'Cuánto mueve la congestión el precio de cada barra clave (S/./MWh, valor absoluto). Color = corredor.'"
                 }
               }
             },
@@ -748,7 +748,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#666666'"
+                      "Value": "'#5C6670'"
                     }
                   }
                 }

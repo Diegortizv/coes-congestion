@@ -54,7 +54,7 @@ table Metricas
 
 	/// Congestión absoluta promedio por hora del día (S/./MWh).
 	measure 'Congestión por Hora' = AVERAGE ( 'cmg_hora_barra'[cong_abs_prom] )
-		formatString: #,0.0
+		formatString: #,0
 		lineageTag: 586aaf1f-1a68-54f3-9295-8587a2e22427
 
 	/// Desconexiones y recierres en equipos de 220 kV o más.
@@ -86,6 +86,21 @@ table Metricas
 	measure 'Obras de Transmisión' = CALCULATE ( COUNTROWS ( 'obras' ), 'obras'[tipo] = "Transmisión integrada" )
 		formatString: #,0
 		lineageTag: db1bc482-e785-5aec-a2d1-fcca63b885d7
+
+	/// Obras de transmisión de 500 kV integradas al SEIN.
+	measure 'Obras de 500 kV' = CALCULATE ( COUNTROWS ( 'obras' ), 'obras'[tipo] = "Transmisión integrada", 'obras'[tension_kv] >= 500 )
+		formatString: #,0
+		lineageTag: 7d1ea0b7-58a5-5a82-9adc-eaefce3aaa26
+
+	/// Mediana mensual de la diferencia entre la barra más cara y la más barata, promediada (S/./MWh).
+	measure 'Diferencia Mediana' = AVERAGE ( 'cmg_mes_sistema'[diferencia_mediana] )
+		formatString: #,0
+		lineageTag: 1938c656-0003-5335-a066-d746d7c214d8
+
+	/// Meses entre la fecha prevista del enlace COYA 500 kV (contrato + 46 meses) y su operación comercial.
+	measure 'Retraso COYA (meses)' = VAR Previsto = CALCULATE ( MIN ( 'obras'[fecha] ), REMOVEFILTERS ( 'obras' ), REMOVEFILTERS ( 'dim_fecha' ), 'obras'[tipo] = "Obra planificada", CONTAINSSTRING ( 'obras'[nombre], "COYA" ) ) VAR Real = CALCULATE ( MIN ( 'obras'[fecha] ), REMOVEFILTERS ( 'obras' ), REMOVEFILTERS ( 'dim_fecha' ), 'obras'[tipo] = "Obra con retraso", CONTAINSSTRING ( 'obras'[nombre], "COYA" ) ) RETURN DATEDIFF ( Previsto, Real, MONTH )
+		formatString: 0
+		lineageTag: 51adca0a-bf90-5c5c-ad99-49e5b01e59fc
 
 	partition Metricas = m
 		mode: import

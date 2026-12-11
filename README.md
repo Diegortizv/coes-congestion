@@ -22,7 +22,7 @@ con la generación nueva y las obras de transmisión que llegaron tarde.
 1. ¿Cuánto ha crecido la congestión entre 2020 y 2026?
 2. ¿En qué barras y corredores se concentra?
 3. ¿Cuánto encarece la energía para cada zona?
-4. ¿Cómo se relaciona con las fallas en líneas troncales? *(pendiente)*
+4. ¿Cómo se relaciona con las fallas en líneas troncales? (mes a mes, no: correlación 0,02; ver página 3)
 5. ¿Qué pasó cuando entraron (o no) las obras de transmisión?
 6. ¿En qué meses y horas aparece?
 
@@ -76,12 +76,21 @@ a `data\processed\` de tu copia del repositorio (Transformar datos > Editar par�
 
 ## Dashboards
 
-1. **Exploración** — KPIs (horas con congestión, brecha de precios, costo marginal en Lima, fallas en la red troncal,
+Un solo reporte con 9 páginas, una por bloque de la presentación:
+
+1. **Exploración**: KPIs (horas con congestión, brecha de precios, costo marginal en Lima, fallas en la red troncal,
    sobrecosto del norte), congestión por mes, barras clave más congestionadas, mapa de calor por hora y MW de centrales
    nuevas. Filtros de año y corredor.
-2. **Detalle por barra** — precio y componentes mes a mes de la barra elegida.
-3. **Storytelling** — un mensaje con acción ("Acelerar la transmisión hacia el norte"), un solo gráfico con 2026 en
-   rojo y una anotación del pico de mayo–junio.
+2. **Detalle por barra**: precio y componentes mes a mes de la barra elegida (empieza en Trujillo 220).
+3. **Fallas y congestión**: horas con congestión y fallas en la red troncal por mes, en el mismo eje (pregunta 4).
+4. **H1 a H5**: una página por hallazgo, con el mismo esquema: título con la conclusión, 3 KPIs, 2 gráficos y un panel
+   de guía para quien presenta (qué muestra, cómo leerlo, cifra para recordar, cómo defenderlo, limitación).
+5. **Cierre**: el mensaje con la acción ("Acelerar la transmisión hacia el norte") y el sobrecosto mensual del norte
+   con 2026 en rojo.
+
+La presentación (`entrega/Presentacion_Congestion_COES.pptx`) se genera con `scripts/build_deck.js` a partir de capturas del reporte.
+
+Estilo: lienzo gris claro, tarjetas blancas y rojo reservado para el problema (norte, 2026, sobrecosto).
 
 ## Metodología del sobrecosto
 

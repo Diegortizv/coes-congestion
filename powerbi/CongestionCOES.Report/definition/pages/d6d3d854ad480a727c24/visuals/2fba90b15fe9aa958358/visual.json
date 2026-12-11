@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "2fba90b15fe9aa958358",
   "position": {
-    "x": 416,
-    "y": 136,
-    "z": 4000,
-    "height": 400,
-    "width": 1472,
-    "tabOrder": 4000
+    "x": 392,
+    "y": 296,
+    "z": 8000,
+    "height": 352,
+    "width": 1496,
+    "tabOrder": 8000
   },
   "visual": {
     "visualType": "lineChart",
@@ -112,7 +112,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#C0392B'"
+                      "Value": "'#EC4647'"
                     }
                   }
                 }
@@ -143,7 +143,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#666666'"
+                      "Value": "'#5C6670'"
                     }
                   }
                 }
@@ -188,7 +188,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#666666'"
+                      "Value": "'#5C6670'"
                     }
                   }
                 }
@@ -213,7 +213,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E6E6E6'"
+                      "Value": "'#E3E6EA'"
                     }
                   }
                 }
@@ -303,7 +303,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E6E6E6'"
+                      "Value": "'#E3E6EA'"
                     }
                   }
                 }
@@ -319,7 +319,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "4D"
+                  "Value": "8D"
                 }
               }
             }
@@ -412,7 +412,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Componente de congestión por mes (S/./MWh)'"
+                  "Value": "'¿Cómo cambia la congestión de la barra mes a mes? (S/./MWh)'"
                 }
               }
             },
@@ -464,7 +464,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Con varias barras elegidas se promedian.'"
+                  "Value": "'Sobre cero: la zona paga más que el resto. Con varias barras elegidas se promedian.'"
                 }
               }
             },
@@ -480,7 +480,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#666666'"
+                      "Value": "'#5C6670'"
                     }
                   }
                 }

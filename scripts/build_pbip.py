@@ -150,11 +150,11 @@ MEDIDAS = [
     ("Diferencia de Precio Max-Min", "AVERAGE ( 'cmg_mes_sistema'[diferencia_max_min] )", "#,0", "Diferencia promedio entre la barra más cara y la más barata en la misma media hora (S/./MWh)."),
     ("CMg Lima", "AVERAGE ( 'cmg_mes_sistema'[cmg_santa_rosa] )", "#,0", "Costo marginal promedio en Santa Rosa 220 kV (S/./MWh)."),
     ("Intensidad Congestión Barra", "AVERAGE ( 'cmg_mes_barra'[cong_abs_prom] )", "#,0.0", "Congestión promedio en valor absoluto (S/./MWh): cuánto separa la congestión el precio de la barra del resto."),
-    ("Horas Congestión Barra", "SUM ( 'cmg_mes_barra'[horas_congestion] )", "#,0", "Horas con congestión en las barras del contexto."),
+    ("Horas Congestión Barra", "SUM ( 'cmg_mes_barra'[horas_congestion] )", "#,0", "Horas en que la barra tuvo algún componente de congestión (|valor| > 0,01 S/./MWh)."),
     ("CMg Barra", "AVERAGE ( 'cmg_mes_barra'[cmg_prom] )", "#,0.0", "Costo marginal promedio de la barra (S/./MWh)."),
     ("Congestión Barra", "AVERAGE ( 'cmg_mes_barra'[cong_prom] )", "#,0.0", "Componente de congestión promedio (S/./MWh)."),
     ("Energía Barra", "AVERAGE ( 'cmg_mes_barra'[ener_prom] )", "#,0.0", "Componente de energía promedio (S/./MWh)."),
-    ("% Tiempo Congestión Barra", "DIVIDE ( AVERAGE ( 'cmg_mes_barra'[pct_int_cong] ), 100 )", "0.0%", "Parte del tiempo con congestión en la barra."),
+    ("% Tiempo Congestión Barra", "DIVIDE ( AVERAGE ( 'cmg_mes_barra'[pct_int_cong] ), 100 )", "0.0%", "Parte del tiempo en que la barra tuvo algún componente de congestión (|valor| > 0,01 S/./MWh)."),
     ("Congestión por Hora", "AVERAGE ( 'cmg_hora_barra'[cong_abs_prom] )", "#,0", "Congestión absoluta promedio por hora del día (S/./MWh)."),
     ("Fallas Red Troncal", "CALCULATE ( COUNTROWS ( 'eventos' ), 'eventos'[es_falla] = TRUE (), 'eventos'[red_troncal] = TRUE () )", "#,0", "Desconexiones y recierres en equipos de 220 kV o más."),
     ("Fallas", "CALCULATE ( COUNTROWS ( 'eventos' ), 'eventos'[es_falla] = TRUE () )", "#,0", "Desconexiones y recierres."),
@@ -442,7 +442,7 @@ def slicer_barra(inicial: str) -> dict:
 def pagina_detalle() -> tuple[str, str, list]:
     cols = [F("dim_fecha", "Inicio de Mes", nombre="Mes"), m("CMg Barra", "Costo marginal"),
             m("Energía Barra", "Componente energía"), m("Congestión Barra", "Componente congestión"),
-            m("% Tiempo Congestión Barra", "% del tiempo congestionado"), m("Horas Congestión Barra", "Horas")]
+            m("% Tiempo Congestión Barra", "% del tiempo con algo de congestión"), m("Horas Congestión Barra", "Horas con algo de congestión")]
     v = [("titulo", (32, 24, 1296, 96), L.texto([
             ("titulo", "Detalle por barra: ¿cuánto del precio se debe a la congestión?"),
             ("subtitulo", "Elige una barra (empieza en Trujillo 220, la referencia del norte). Componente negativo = "
@@ -452,8 +452,8 @@ def pagina_detalle() -> tuple[str, str, list]:
          ("barra", (32, 136, 336, 912), slicer_barra("TRUJILLO 220"))]
     kpis = [(m("CMg Barra"), "Costo marginal (S/./MWh)", "Promedio de los meses del filtro", FOCO),
             (m("Congestión Barra"), "Componente de congestión (S/./MWh)", "Negativo = energía atrapada; positivo = paga más", ROJO),
-            (m("% Tiempo Congestión Barra"), "Tiempo congestionado", "Parte de las medias horas con congestión", FOCO),
-            (m("Horas Congestión Barra"), "Horas con congestión", "Suma de los meses del filtro", FOCO)]
+            (m("% Tiempo Congestión Barra"), "Tiempo con algo de congestión", "Medias horas con componente distinto de cero en esta barra", FOCO),
+            (m("Horas Congestión Barra"), "Horas con algo de congestión", "Cualquier componente ≠ 0; no comparable con Exploración (≥ 1 S/./MWh)", FOCO)]
     for i, (med, et, det, ac) in enumerate(kpis):
         v.append((f"kpi{i}", (392 + i * 376, 136, 360, 136), L.tarjeta(med, et, det, ac, f"KPI: {et}. {det}")))
     v += [("linea", (392, 296, 1496, 352), L.grafico(
@@ -465,7 +465,7 @@ def pagina_detalle() -> tuple[str, str, list]:
               alt="Línea del componente de congestión por mes de la barra elegida.")),
           ("tabla", (392, 672, 1496, 376), L.tabla(
               cols, color_por=m("Horas Congestión Barra"), orden=L.orden_por(F("dim_fecha", "Inicio de Mes"), desc=True),
-              titulo="Mes a mes", subtitulo="S/./MWh salvo horas y porcentaje. Más oscuro = más horas con congestión.",
+              titulo="Mes a mes", subtitulo="S/./MWh salvo horas y porcentaje. Más oscuro = más horas. Aquí cuenta cualquier componente de congestión distinto de cero.",
               alt="Tabla mensual de la barra elegida."))]
     return "detalle", "2. Detalle por barra", v
 

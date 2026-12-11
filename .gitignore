@@ -3,7 +3,7 @@ __pycache__/
 .pytest_cache/
 .ipynb_checkpoints/
 _chunks/
-# Power BI: caché local y ajustes de usuario
+# Power BI: cachÃ© local y ajustes de usuario
 powerbi/**/.pbi/localSettings.json
 powerbi/**/.pbi/cache.abf
 
@@ -11,6 +11,7 @@ powerbi/**/.pbi/cache.abf
 entrega/*.pbix
 
 # pbix local con datos (se reparte aparte) y material del curso
-powerbi/*.pbix
+*.pbix
 rubrica/
 ~$*
+.mcp.json

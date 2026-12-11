@@ -324,7 +324,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'KPI: Horas con congestión. Suma de los meses del filtro'"
+                  "Value": "'KPI: Horas con algo de congestión. Cualquier componente ≠ 0; no comparable con Exploración (≥ 1 S/./MWh)'"
                 }
               }
             }
@@ -344,7 +344,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Horas con congestión'"
+                  "Value": "'Horas con algo de congestión'"
                 }
               }
             },
@@ -396,7 +396,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Suma de los meses del filtro'"
+                  "Value": "'Cualquier componente ≠ 0; no comparable con Exploración (≥ 1 S/./MWh)'"
                 }
               }
             },

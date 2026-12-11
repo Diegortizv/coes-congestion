@@ -27,7 +27,7 @@ table Metricas
 		formatString: #,0.0
 		lineageTag: a4cf3b4c-db70-577c-84df-b0bb6bb1cd1a
 
-	/// Horas con congestión en las barras del contexto.
+	/// Horas en que la barra tuvo algún componente de congestión (|valor| > 0,01 S/./MWh).
 	measure 'Horas Congestión Barra' = SUM ( 'cmg_mes_barra'[horas_congestion] )
 		formatString: #,0
 		lineageTag: 78c668bb-aa77-5de4-a9e3-b700b7c4ebff
@@ -47,7 +47,7 @@ table Metricas
 		formatString: #,0.0
 		lineageTag: ab8bb624-6cee-5bbc-b8be-4804ed34479f
 
-	/// Parte del tiempo con congestión en la barra.
+	/// Parte del tiempo en que la barra tuvo algún componente de congestión (|valor| > 0,01 S/./MWh).
 	measure '% Tiempo Congestión Barra' = DIVIDE ( AVERAGE ( 'cmg_mes_barra'[pct_int_cong] ), 100 )
 		formatString: 0.0%
 		lineageTag: df5c378c-e3a4-507e-b09e-5004862030dc

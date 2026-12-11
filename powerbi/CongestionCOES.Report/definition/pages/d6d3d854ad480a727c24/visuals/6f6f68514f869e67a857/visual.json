@@ -88,7 +88,7 @@
               },
               "queryRef": "Metricas.% Tiempo Congestión Barra",
               "nativeQueryRef": "% Tiempo Congestión Barra",
-              "displayName": "% del tiempo congestionado"
+              "displayName": "% del tiempo con algo de congestión"
             },
             {
               "field": {
@@ -103,7 +103,7 @@
               },
               "queryRef": "Metricas.Horas Congestión Barra",
               "nativeQueryRef": "Horas Congestión Barra",
-              "displayName": "Horas"
+              "displayName": "Horas con algo de congestión"
             }
           ]
         }
@@ -518,7 +518,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'S/./MWh salvo horas y porcentaje. Más oscuro = más horas con congestión.'"
+                  "Value": "'S/./MWh salvo horas y porcentaje. Más oscuro = más horas. Aquí cuenta cualquier componente de congestión distinto de cero.'"
                 }
               }
             },

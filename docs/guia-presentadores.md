@@ -1,16 +1,59 @@
 # Guía para presentar: congestión de la transmisión eléctrica en el Perú
 
-10 de diciembre de 2026 · Versión en línea (editable y con comentarios): https://claude.ai/artifact/VDiDyZMkVP8k6A5CmoKFXf
+11 de diciembre de 2026 · Esta versión en Markdown es la vigente. La versión en línea anterior está desactualizada: no la usen.
 
 Esta guía da a los 5 integrantes lo necesario para presentar y defender el dashboard de congestión sin saber nada del sector eléctrico. Las cifras salen del proyecto (`findings.md` y el modelo de Power BI). Lo que es contexto general del Perú y no sale de nuestros datos va marcado **(contexto)**: conviene confirmarlo antes de presentar.
 
-**Cómo usarla:** todos leen las secciones 1 a 5 (contexto, glosario, datos y dashboard). Después, cada uno estudia su bloque en "Reparto" y su hallazgo en "Los 5 hallazgos". Al final, todos repasan "Preguntas generales", "Cifras para memorizar" y "Limitaciones".
+**Cómo usarla:** todos leen "Qué entregamos y cómo nos evalúan" y las secciones de contexto (de "El proyecto en 30 segundos" a "El dashboard página por página"). Después, cada uno estudia su bloque en "Reparto" y su hallazgo en "Los 5 hallazgos". Al final, todos repasan "Por qué elegimos cada gráfico", "Preguntas generales", "Cifras para memorizar", "Limitaciones" y preparan juntos la "Reflexión del equipo".
+
+## Qué entregamos y cómo nos evalúan
+
+### Los 3 entregables del enunciado
+
+| Entregable | Qué pide el enunciado | Dónde está |
+| --- | --- | --- |
+| Presentación (ppt) | Contenido del dataset, preguntas del negocio y maqueta que las responde | `Presentacion_Congestion_COES.pptx`: láminas 3 (dataset), 5 (preguntas) y 6–7 (maqueta) |
+| Dashboard exploratorio | Explorar los datos | `CongestionCOES.pbix`, pestañas 1. Exploración, 2. Detalle por barra y 3. Fallas y congestión |
+| Dashboard aclaratorio (storytelling) | Contar una historia con un mensaje y una acción | Pestaña Cierre · Recomendación. Las pestañas H1 a H5 son los hallazgos que llevan a ese mensaje |
+
+Si preguntan «¿cuál es el aclaratorio?»: la pestaña Cierre. Tiene un solo mensaje («acelerar la transmisión hacia el norte»), una cifra (S/ 298 millones) y un gráfico. Los hallazgos H1–H5 son la evidencia que se cuenta antes de llegar ahí.
+
+### Rúbrica técnica (David Chira): 4 criterios de 25 % cada uno
+
+| Criterio | Qué miran | Cómo lo cubrimos | Quién lo muestra |
+| --- | --- | --- | --- |
+| Maqueta que responde las preguntas | Cada gráfico responde una pregunta; cada pregunta tiene al menos un visual | Tabla "Pregunta → visual" (abajo) y láminas 5 a 7 | Persona 1 |
+| Buenas prácticas en el exploratorio | Gráfico correcto según el dato; color moderado e intencional; fácil de leer | Sección "Por qué elegimos cada gráfico" | Persona 1 (y todos en preguntas) |
+| 4 pasos del storytelling | Mensaje y acción, gráfico, eliminar desorden, capturar atención, mostrados en la presentación | Lámina 10 sobre la pestaña Cierre | Persona 5 |
+| Comunicación del mensaje | La historia va en orden y mantiene la atención | Orden de los bloques y frases de transición del "Reparto" | Todos |
+
+### Rúbrica de comunicación (Martín Alcandré)
+
+| Criterio | Peso | Qué miran | Cómo prepararlo |
+| --- | --- | --- | --- |
+| Presentación de alto impacto | 30 % | Apertura que conecta, mensaje central, síntesis, participación fluida, manejo del tiempo, cierre memorable. Penaliza la lectura excesiva | "Cómo presentar" (abajo) |
+| Comunicación productiva y coordinación | 25 % | Acuerdos, pedidos, responsabilidades y compromisos concretos | Reflexión, pregunta 1 |
+| Gestión de diferencias y conversaciones difíciles | 20 % | Una diferencia o decisión real; separar hechos de interpretaciones; cómo conversaron | Reflexión, pregunta 2 |
+| Liderazgo consciente y responsabilidad compartida | 15 % | Iniciativa, cumplir compromisos, adaptarse a las fortalezas del equipo | "Mi aporte" de cada persona |
+| Reflexión y aprendizaje | 10 % | Aprendizajes específicos y cómo los aplicarían en proyectos | Reflexión, pregunta 3 |
+
+Se valoran **ejemplos concretos del proceso**, no conceptos. Todos deben poder explicar su contribución.
+
+### Cómo presentar (alto impacto)
+
+- **Apertura:** empezar con la cifra (S/ 298 millones), no con «hoy les vamos a presentar».
+- **Mensaje central en una frase**, que todos repiten igual: «La red no siguió el ritmo de la generación nueva, y en 2026 el norte pagó unos S/ 298 millones por eso: hay que acelerar la transmisión hacia el norte.»
+- **No leer.** Ni el PPT ni el panel derecho del dashboard. Se puede tener una tarjeta con 3 palabras clave y las cifras.
+- **Transiciones:** usar las frases del "Reparto" para pasar la palabra; quien termina presenta al siguiente.
+- **Tiempo:** ensayar con cronómetro al menos dos veces. Si van atrasados, la persona 1 acorta la exploración (no los hallazgos).
+- **Cierre memorable:** volver a la cifra del inicio: «Empezamos con 298 millones. Esa es la cuenta de un año sin las líneas que estaban previstas.»
+- **Logística:** una sola persona maneja la laptop y cambia de pestaña cuando el presentador lo pide, o cada uno toma el mouse en su bloque; decidirlo antes. Plan B si Power BI falla: las capturas de las 9 páginas están en `capturas/`.
 
 ## El proyecto en 30 segundos
 
 > Las líneas de transmisión son las «carreteras» de la electricidad. Cuando una se llena, la energía barata de un lado no llega al otro y en cada zona se paga un precio distinto. A eso se le llama **congestión**. Con los datos públicos del COES medimos cuánta hubo de 2020 a 2026 (enero a noviembre) y dónde. Contamos cinco cosas:
 >
-> 1. **La congestión volvió.** Bajó entre 2020 y 2022 y desde 2023 sube cada año: de 324 horas en 2022 a 1 030 en 2026.
+> 1. **La congestión volvió.** Tocó piso en 2022–2023 (324 y 373 horas) y desde 2024 vuelve a subir, hasta 1 030 horas en 2026.
 > 2. **El norte pagó la cuenta.** En 2026 la congestión le costó a la demanda del norte unos **S/ 298 millones**, frente a S/ 35 millones en 2025. Solo mayo y junio suman S/ 224 millones.
 > 3. **Las diferencias de precio entre zonas se dispararon.** La brecha promedio fue 141 S/./MWh en 2026, 2,5 veces la de 2021–2024.
 > 4. **Las centrales llegaron antes que las líneas.** Entre 2023 y 2026 entraron 1 548 MW eólicos y solares. Las líneas de 500 kV hacia el norte previstas para 2026 siguen en obra.
@@ -87,6 +130,8 @@ Por eso en el hallazgo 2 el norte tiene sobrecosto positivo y el centro y el sur
 
 | Término | En una línea |
 | --- | --- |
+| Correlación | Mide si dos series suben y bajan juntas, de −1 a 1. Cerca de 0 significa que no hay relación lineal (fallas vs. horas: 0,02). |
+| Falla / recierre | Desconexión de una línea o equipo (falla) y su reconexión automática (recierre), registradas por el COES como eventos. |
 | Barra | Punto de conexión de la red, normalmente una subestación. Su nombre incluye la tensión: «Trujillo 220» es la barra de 220 kV de Trujillo. |
 | Barra representativa | La barra que usamos como «termómetro» de una zona: Trujillo 220 (norte), Santa Rosa 220 (centro, Lima), Socabaya 220 (sur, Arequipa). |
 | Brecha de precios | Diferencia, en el mismo instante, entre la barra más cara y la más barata del sistema. |
@@ -104,6 +149,49 @@ Por eso en el hallazgo 2 el norte tiene sobrecosto positivo y el centro y el sur
 | Red troncal | Las líneas grandes (500 y 220 kV) que unen las regiones; la «columna vertebral» del SEIN. |
 | Sistema aislado o radial | Red pequeña conectada por una sola línea; si esa línea se llena, su precio se dispara (caso Nazca 60 kV en H3). |
 | Sobrecosto (estimado) | Componente de congestión en la barra representativa × energía que consumió la zona. Estimación propia, no oficial. |
+
+## Pregunta → visual (lo que evalúa la maqueta)
+
+| # | Pregunta del negocio | Visual que la responde | Pestaña |
+| --- | --- | --- | --- |
+| 1 | ¿Cuánto ha crecido la congestión entre 2020 y 2026? | Tarjeta "Horas con congestión"; columnas de horas por mes; horas por año | 1. Exploración · H1 |
+| 2 | ¿En qué barras y corredores se concentra? | Barras horizontales de barras clave; intensidad por corredor; selector y tabla por barra | 1. Exploración · 2. Detalle · H1 |
+| 3 | ¿Cuánto encarece la energía para cada zona? | Tarjetas de brecha, precio en Lima y sobrecosto del norte; sobrecosto por zona; brecha promedio vs. mediana; precio de referencia | 1. Exploración · H2 · H3 · H5 · Cierre |
+| 4 | ¿Se relaciona con las fallas en la red troncal? | Tarjeta "Fallas en la red troncal"; horas y fallas por mes en el mismo eje | 1. Exploración · 3. Fallas |
+| 5 | ¿Qué pasó con la generación nueva y las obras de transmisión? | Columnas apiladas de MW nuevos por tipo; tabla de obras con fecha prevista y real | 1. Exploración · H4 |
+| 6 | ¿En qué meses y horas aparece? | Horas por mes; mapa de calor barra × hora; brecha por mes | 1. Exploración · H3 |
+
+Ningún gráfico queda sin pregunta, y ninguna pregunta queda sin gráfico.
+
+## Por qué elegimos cada gráfico (buenas prácticas)
+
+Esto lo evalúa la rúbrica técnica y es lo que más pregunta un jurado de visualización.
+
+| Gráfico | Por qué ese tipo |
+| --- | --- |
+| Columnas por mes o por año (horas, sobrecosto, precio) | Para cambios en el tiempo con valores separados por periodo; la altura se compara a simple vista. |
+| Barras horizontales (barras clave más congestionadas) | Para ordenar y comparar categorías con nombres largos; los nombres se leen sin girar la cabeza. |
+| Mapa de calor barra × hora | Dos dimensiones a la vez (dónde y a qué hora); una sola escala de gris: más oscuro = más congestión. |
+| Columnas apiladas (MW nuevos por tipo) | Total por año y su composición por tecnología en un solo gráfico. |
+| Promedio vs. mediana lado a lado (H3) | Dos medidas del mismo dato: si se separan, hay episodios extremos. |
+| Líneas por corredor (H1) y por barra (pestaña 2) | Tendencia continua de varias series en el tiempo. |
+| Tarjetas (KPIs) | Una cifra sola se lee más rápido que un gráfico. |
+| Tabla (obras clave, detalle mes a mes) | Cuando importa el valor exacto o la fecha, no la forma. |
+
+**Uso del color (intencional y moderado):**
+
+- **Rojo solo para el problema:** el norte, 2026 (o 2025–2026) y el sobrecosto. Todo lo demás va en gris o gris oscuro.
+- **Colores distintos solo cuando identifican categorías:** zonas (centro azul, norte rojo, sur amarillo), corredores y tipo de central. Siempre con leyenda.
+- **Fondo gris claro y tarjetas blancas:** separa los bloques sin líneas ni marcos.
+- **Títulos que dicen la conclusión** en las páginas H, para leer la idea antes que el gráfico.
+
+**Preguntas probables sobre visualización.**
+
+- *¿Por qué no usaron un gráfico de torta?* Porque comparamos cantidades en el tiempo y entre muchas barras; la torta solo sirve para pocas partes de un total y se lee peor.
+- *¿Por qué no un mapa del Perú?* No tenemos las coordenadas de las 266 barras, y para comparar cuánto se congestiona cada una una barra horizontal es más precisa que un mapa.
+- *¿Por qué tantos colores en el gráfico de MW nuevos?* Cada color es un tipo de central (eólica, solar, hidro, térmica) y hace falta para la pregunta 5. El resto del dashboard usa casi solo gris y rojo.
+- *¿Cuál es la diferencia entre el exploratorio y el aclaratorio?* El exploratorio deja buscar: filtros, muchos gráficos, detalle por barra. El aclaratorio no deja buscar: muestra un mensaje, una cifra y un gráfico para tomar una decisión.
+- *¿A quién va dirigido el aclaratorio?* A quien decide la transmisión: el MINEM, que aprueba y licita las obras, y el COES, que planifica. La acción es acelerar las líneas al norte.
 
 ## Los datos: de dónde salen y qué hicimos
 
@@ -137,7 +225,7 @@ El archivo es `CongestionCOES.pbix`, con los datos incluidos. Tiene 9 páginas, 
 | Pestaña | Pregunta que responde | Lo que hay en pantalla |
 | --- | --- | --- |
 | 1. Exploración | ¿Dónde y cuándo se congestiona la red? | 5 KPIs, horas por mes, barras más congestionadas, MW nuevos, mapa de calor por hora. Filtros de año y corredor. |
-| 2. Detalle por barra | ¿Cuánto del precio de una barra es congestión? | Selector de barra (empieza en Trujillo 220), 4 KPIs, línea mes a mes y tabla. |
+| 2. Detalle por barra | ¿Cuánto del precio de una barra es congestión? | Selector de barra (empieza en Trujillo 220), 4 KPIs, línea mes a mes y tabla. Ojo: aquí las horas cuentan cualquier componente de congestión distinto de cero, no el umbral de 1 S/./MWh. |
 | 3. Fallas y congestión | ¿Las fallas de las líneas grandes explican la congestión? (pregunta 4) | 3 KPIs, horas con congestión por mes y fallas en la red troncal por mes, en el mismo eje. |
 | H1 · La U de la congestión | ¿Cuántas horas al año hubo congestión? | Horas por año e intensidad por corredor. |
 | H2 · El costo del norte | ¿Quién paga la congestión? | Sobrecosto por zona y año; norte mes a mes 2025–2026. |
@@ -165,6 +253,8 @@ Las cinco páginas H tienen la misma estructura, para que nadie se pierda:
 | Fallas en la red troncal | 1 820 | Desconexiones y recierres en equipos de 220 kV o más |
 | Pagado de más por el norte | S/ 365,6 M | Sobrecosto estimado del norte, suma 2020–2026 |
 
+**Por qué la pestaña 2 muestra más horas (5 730 en Trujillo 220) que todo el sistema (5 694).** No es un error: usan umbrales distintos. Exploración y H1 cuentan una media hora si alguna barra tiene al menos **1 S/./MWh** de componente de congestión («congestión significativa»). La pestaña 2 cuenta, para la barra elegida, cualquier componente distinto de cero (más de 0,01 S/./MWh), por eso las tarjetas dicen «algo de congestión». Para hablar del problema usen siempre las cifras con el umbral de 1 S/./MWh.
+
 Ojo: el 141 de esta tarjeta es el precio promedio en Lima. Coincide por casualidad con la brecha promedio de 2026 (H3), que también es 141. Las tarjetas cambian al filtrar por año o corredor.
 
 ## Reparto entre los 5 integrantes
@@ -174,7 +264,7 @@ Cada integrante maneja sus pestañas del dashboard. La persona 1 abre con el con
 | Persona | Bloque | Pestañas | Min | Mensaje en una frase | Frase para pasar la palabra |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Contexto + exploración | 1. Exploración y 2. Detalle por barra | 5,5 | La red no siempre puede llevar la energía barata adonde se necesita, y eso se ve en el precio. | «Veamos si este problema crece o se achica.» |
-| 2 | H1 | H1 · La U de la congestión | 2,5 | La congestión bajó hasta 2022 y desde 2023 sube cada año, ahora en la red troncal. | «¿Y cuánto cuesta esto?» |
+| 2 | H1 | H1 · La U de la congestión | 2,5 | La congestión tocó piso en 2022–2023 y desde 2024 vuelve, ahora en la red troncal. | «¿Y cuánto cuesta esto?» |
 | 3 | H2 + H5 | H2 · El costo del norte, luego H5 · El precio de referencia | 4,5 | En 2026 la congestión le costó al norte unos S/ 298 millones, y no se explica solo porque la energía estuviera cara. | «¿El precio se separa siempre o solo a ratos?» |
 | 4 | H3 + pregunta 4 | H3 · La brecha de precios, luego 3. Fallas y congestión | 3,5 | La brecha se disparó en 2026 por pocos episodios muy fuertes, y no fue por fallas: fue falta de capacidad. | «Si no son fallas, ¿por qué la red no da abasto?» |
 | 5 | H4 + cierre | H4 · Renovables vs. red, luego Cierre · Recomendación | 4 | Las centrales llegaron antes que las líneas; por eso recomendamos acelerar la transmisión hacia el norte. | Preguntas del jurado |
@@ -185,7 +275,7 @@ Cada integrante maneja sus pestañas del dashboard. La persona 1 abre con el con
 
 | Persona | Secciones de esta guía |
 | --- | --- |
-| Todos | El proyecto en 30 segundos, Cómo funciona la electricidad, La congestión y el costo marginal, Glosario, Preguntas generales, Cifras para memorizar, Limitaciones |
+| Todos | Qué entregamos y cómo nos evalúan, El proyecto en 30 segundos, Cómo funciona la electricidad, La congestión y el costo marginal, Glosario, Pregunta → visual, Por qué elegimos cada gráfico, Preguntas generales, Cifras para memorizar, Limitaciones, Reflexión del equipo |
 | 1 | Además: Los datos, El dashboard página por página, Guion de la persona 1 |
 | 2 | Además: H1 |
 | 3 | Además: H2 y H5 (y la sección "Quién paga") |
@@ -209,7 +299,7 @@ Cada hallazgo tiene su pestaña, un guion de unos 2,5 minutos, la demo, las cifr
 
 ### H1 · La congestión dibuja una U (persona 2)
 
-**Qué decir.** «En 2020 hubo 1 330 horas con congestión. Bajó a 324 en 2022 y desde 2023 sube cada año: 1 030 horas en 2026, de enero a noviembre. Pero no es la misma congestión: en 2020–2021 estaba en redes aisladas pequeñas; ahora está en las líneas grandes que abastecen a Lima y al norte.»
+**Qué decir.** «En 2020 hubo 1 330 horas con congestión. Tocó piso en 2022–2023, con 324 y 373 horas, y desde 2024 vuelve a subir: 1 030 horas en 2026, de enero a noviembre. Pero no es la misma congestión: en 2020–2021 estaba en redes aisladas pequeñas; ahora está en las líneas grandes que abastecen a Lima y al norte.»
 
 **Demo.**
 
@@ -308,7 +398,7 @@ Intensidad en el corredor norte: 0,1 S/./MWh en 2020 y 29,4 en 2026.
 
 **Demo.**
 
-1. Gráfico de arriba: verde = eólica, amarillo = solar. Señalar el crecimiento de 2023 a 2025.
+1. Gráfico de arriba: verde = eólica, amarillo = solar (azul = hidro, rosado = térmica). Señalar cómo crecen verde y amarillo de 2023 a 2025.
 2. Tabla de abajo: obra por obra, la fecha prevista frente a la real.
 
 **Cifras.**
@@ -329,6 +419,7 @@ Intensidad en el corredor norte: 0,1 S/./MWh en 2020 y 29,4 en 2026.
 
 - *¿Dicen que las renovables son el problema?* No. El problema es que la red no creció al mismo ritmo que la generación.
 - *¿Demuestran que el retraso causó la congestión?* No demostramos causalidad. Mostramos que coinciden en el tiempo y en el lugar: el norte esperaba líneas para 2026 y en 2026 se disparó su congestión. Es una relación coherente, no una prueba.
+- *¿Y las hidroeléctricas y térmicas nuevas?* También entraron (azul y rosado), pero el foco está en eólica y solar porque se instalan en la costa, lejos de la demanda, y dependen de líneas nuevas.
 - *¿De dónde salen las fechas previstas?* De contratos de concesión del MINEM y prensa especializada; están en `docs/fuentes.md` del repositorio.
 
 **Limitación.** Solo tenemos fechas previstas para las obras clave.
@@ -364,6 +455,8 @@ La recomendación es **acelerar la transmisión hacia el norte**. Sale de juntar
 **Qué decir (1,5 minutos).** «En 2026 la congestión le costó a la demanda del norte unos S/ 298 millones, 8,5 veces más que en 2025; S/ 224 millones solo en mayo y junio. La red no siguió el ritmo de la generación nueva, y las líneas de 500 kV hacia el norte previstas para 2026 siguen en obra. Nuestra recomendación: acelerar la transmisión hacia el norte. Construir tarde también tiene un costo, y lo paga la demanda.»
 
 **Demo.** En la pestaña Cierre, un solo gráfico: el sobrecosto mensual del norte desde 2020, con 2026 en rojo y la nota del pico de mayo–junio. No hace falta hacer clic: es la diapositiva final.
+
+**Si preguntan por las barras bajo cero de 2024.** En esos meses el componente de congestión en Trujillo fue negativo: el norte tuvo energía que no pudo salir y pagó un poco menos. Son montos chicos frente a 2026.
 
 **Qué significa «acelerar» en concreto.** Es una propuesta del grupo a partir de los datos, no una conclusión técnica de ingeniería:
 
@@ -408,9 +501,16 @@ El archivo es `Presentacion_Congestion_COES.pptx`. Cada lámina tiene notas para
 
 Después de la presentación, la rúbrica pide unos 3 minutos sobre cómo trabajaron. Cada integrante debe poder explicar su aporte. Las tres preguntas:
 
-1. **Un acuerdo clave o forma de coordinación que les funcionó.** Ejemplo del proyecto: un responsable por pestaña del dashboard, frases de transición acordadas y esta guía como glosario común.
+1. **Un acuerdo clave o forma de coordinación que les funcionó** (criterio de comunicación productiva, 25 %). Digan un acuerdo concreto, quién pidió qué y qué compromiso tomó cada uno. Ejemplo del proyecto: un responsable por pestaña del dashboard, frases de transición acordadas y esta guía como glosario común.
 2. **Una diferencia o dificultad y cómo la manejaron.** Ejemplo del proyecto: contar la historia con la brecha de precios o con el sobrecosto del norte. La brecha mezcla redes locales, así que se eligió el sobrecosto como mensaje y la brecha como apoyo. Otras decisiones reales: estimar el sobrecosto con una barra por zona, mostrar mediana además de promedio, y responder la pregunta 4 con un cruce mensual.
-3. **Un aprendizaje de comunicación o liderazgo para próximos proyectos.** Ejemplo: separar hechos de interpretaciones y decir la limitación antes de que la pregunten.
+3. **Un aprendizaje de comunicación o liderazgo para próximos proyectos** (criterio de reflexión, 10 %). Digan qué harían distinto y en qué tipo de proyecto lo aplicarían (por ejemplo, reportes de avance de obra). Ejemplo: separar hechos de interpretaciones y decir la limitación antes de que la pregunten.
+
+En la pregunta 2 (criterio de diferencias, 20 %) separen **hecho** («la brecha mezcla redes locales como Nazca») de **interpretación** («entonces no sirve para el mensaje principal») y cuenten cómo llegaron al acuerdo.
+
+**«Mi aporte» (cada integrante, criterio de liderazgo, 15 %).** Cada uno prepara dos frases, por si el jurado pregunta:
+
+- «Me encargué de … y me comprometí a … para tal fecha.»
+- «Tomé la iniciativa en … / Apoyé a … porque …»
 
 **Importante:** los ejemplos de arriba salen de decisiones del análisis. Reemplácenlos o complétenlos con su experiencia real (quién propuso qué, cómo lo resolvieron, cómo se repartieron), y editen la lámina 12. Repartan las tres preguntas entre tres personas y que las otras dos agreguen una frase cada una.
 
@@ -459,7 +559,7 @@ Todos deberían saber estas once; cada presentador, además, las de su hallazgo.
 1. Instalar Power BI Desktop (gratis, solo Windows).
 2. Abrir `CongestionCOES.pbix`. Los datos ya vienen dentro: no hace falta el repositorio, Python ni internet.
 3. **No pulsar Actualizar.** El archivo buscaría los CSV en la carpeta de quien lo armó y daría error. Si alguien lo pulsa por accidente, basta con cerrar sin guardar y volver a abrir.
-4. Antes de presentar, recorrer las 8 pestañas y quitar cualquier filtro que haya quedado puesto.
+4. Antes de presentar, recorrer las 9 pestañas y quitar cualquier filtro que haya quedado puesto.
 
 Para reconstruirlo desde los datos (solo si cambian), se usa el proyecto del repositorio: abrir `powerbi/CongestionCOES.pbip`, poner en el parámetro `RutaDatos` la ruta a `data\processed\` (Transformar datos > Editar parámetros) y pulsar Actualizar.
 

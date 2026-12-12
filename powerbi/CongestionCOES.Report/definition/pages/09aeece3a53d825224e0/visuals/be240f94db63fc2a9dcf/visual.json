@@ -324,7 +324,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'KPI: Brecha de precios (S/./MWh). Barra más cara menos la más barata, en el mismo instante'"
+                  "Value": "'KPI: Brecha de precios (S/./MWh). Barra más cara menos la más barata'"
                 }
               }
             }
@@ -396,7 +396,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Barra más cara menos la más barata, en el mismo instante'"
+                  "Value": "'Barra más cara menos la más barata'"
                 }
               }
             },

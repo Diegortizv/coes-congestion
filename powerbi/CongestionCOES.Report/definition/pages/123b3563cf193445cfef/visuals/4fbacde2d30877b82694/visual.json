@@ -6,7 +6,7 @@
     "y": 296,
     "z": 5000,
     "height": 424,
-    "width": 1232,
+    "width": 1136,
     "tabOrder": 5000
   },
   "visual": {
@@ -550,7 +550,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'El pico de 2026 es mayo–junio, cuando se saturó Carabayllo–Chimbote 500 kV. Datos hasta noviembre de 2026.'"
+                  "Value": "'Enero de 2020 a noviembre de 2026'"
                 }
               }
             },

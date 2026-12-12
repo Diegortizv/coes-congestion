@@ -324,7 +324,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'KPI: Horas con algo de congestión. Cualquier componente ≠ 0; no comparable con Exploración (≥ 1 S/./MWh)'"
+                  "Value": "'KPI: Horas con algo de congestión. Cuenta cualquier componente distinto de cero'"
                 }
               }
             }
@@ -396,7 +396,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cualquier componente ≠ 0; no comparable con Exploración (≥ 1 S/./MWh)'"
+                  "Value": "'Cuenta cualquier componente distinto de cero'"
                 }
               }
             },

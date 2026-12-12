@@ -6,7 +6,7 @@
     "y": 136,
     "z": 2000,
     "height": 136,
-    "width": 400,
+    "width": 602,
     "tabOrder": 2000
   },
   "visual": {
@@ -433,7 +433,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "Filter99d766a0db0785a4fab5f91f",
+        "name": "Filter439c2383346953abb364cef7",
         "field": {
           "Column": {
             "Expression": {
@@ -441,7 +441,7 @@
                 "Entity": "obras"
               }
             },
-            "Property": "tipo"
+            "Property": "Tecnología"
           }
         },
         "type": "Categorical",
@@ -466,7 +466,7 @@
                             "Source": "t"
                           }
                         },
-                        "Property": "tipo"
+                        "Property": "Tecnología"
                       }
                     }
                   ],
@@ -474,14 +474,14 @@
                     [
                       {
                         "Literal": {
-                          "Value": "'Central nueva: Eolica'"
+                          "Value": "'Eólica'"
                         }
                       }
                     ],
                     [
                       {
                         "Literal": {
-                          "Value": "'Central nueva: Solar'"
+                          "Value": "'Solar'"
                         }
                       }
                     ]

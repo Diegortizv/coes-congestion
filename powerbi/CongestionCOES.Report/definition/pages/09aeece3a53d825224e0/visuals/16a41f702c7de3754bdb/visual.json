@@ -324,7 +324,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'KPI: Fallas en la red troncal. Desconexiones y recierres de equipos de 220 kV o más'"
+                  "Value": "'KPI: Fallas en la red troncal. Equipos de 220 kV o más'"
                 }
               }
             }
@@ -396,7 +396,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Desconexiones y recierres de equipos de 220 kV o más'"
+                  "Value": "'Equipos de 220 kV o más'"
                 }
               }
             },

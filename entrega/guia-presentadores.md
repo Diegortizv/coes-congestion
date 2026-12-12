@@ -43,7 +43,7 @@ Se valoran **ejemplos concretos del proceso**, no conceptos. Todos deben poder e
 
 - **Apertura:** empezar con la cifra (S/ 298 millones), no con «hoy les vamos a presentar».
 - **Mensaje central en una frase**, que todos repiten igual: «La red no siguió el ritmo de la generación nueva, y en 2026 el norte pagó unos S/ 298 millones por eso: hay que acelerar la transmisión hacia el norte.»
-- **No leer.** Ni el PPT ni el panel derecho del dashboard. Se puede tener una tarjeta con 3 palabras clave y las cifras.
+- **No leer.** Ni el PPT ni los títulos del dashboard. Se puede tener una tarjeta con 3 palabras clave y las cifras.
 - **Transiciones:** usar las frases del "Reparto" para pasar la palabra; quien termina presenta al siguiente.
 - **Tiempo:** ensayar con cronómetro al menos dos veces. Si van atrasados, la persona 1 acorta la exploración (no los hallazgos).
 - **Cierre memorable:** volver a la cifra del inicio: «Empezamos con 298 millones. Esa es la cuenta de un año sin las líneas que estaban previstas.»
@@ -240,8 +240,17 @@ Las cinco páginas H tienen la misma estructura, para que nadie se pierda:
 
 - **Arriba:** «HALLAZGO n DE 5» y un título que ya dice la conclusión.
 - **Tres tarjetas:** las cifras que sostienen el hallazgo. La barra de color a la izquierda indica el tipo: **rojo = el problema** (norte, 2026, sobrecosto); gris oscuro = referencia.
-- **Dos gráficos:** el principal arriba y el detalle abajo.
-- **Panel derecho:** qué muestra, cómo leerlo, la cifra para recordar, cómo defenderlo y la limitación. Sirve para estudiar. En la presentación no se lee: la rúbrica penaliza la lectura. Se cuenta con palabras propias.
+- **Dos gráficos a la izquierda:** el principal arriba y el detalle abajo. Son los de la demo de cada hallazgo.
+- **Gráficos a la derecha:** el porqué, para apoyar lo que ya dicen. No cambian el guion:
+
+| Pestaña | Derecha, arriba | Derecha, abajo |
+| --- | --- | --- |
+| H1 | Horas en redes locales (gris) y en la red troncal (rojo), por año: de 271 horas troncales en 2020 a 620 en 2026 | Las barras más afectadas en 2025–2026 |
+| H2 | La congestión en Trujillo, Santa Rosa y Socabaya mes a mes: cuando una sube, las otras bajan | Las líneas con más horas llenas en 2026: Carabayllo–Chimbote 500 kV, 446 horas |
+| H3 | Brecha por año y mes: más oscuro = más brecha | El caso de Nazca en 2022 frente a Lima |
+| 3. Fallas | Cada punto es un mes: sin tendencia | Fallas por mes de 2026, con mayo y junio en rojo |
+| H4 | MW eólicos y solares acumulados desde 2023 | COYA: 46 meses de plazo y 20 de retraso |
+| H5 | 2023 frente a 2026: precio en Lima y horas con congestión | Sobrecosto del norte en 2023 y 2026 |
 
 ### Las 5 tarjetas de Exploración (todo el periodo, sin filtros)
 
@@ -289,7 +298,7 @@ La reflexión del equipo (3 minutos) la preparan todos juntos.
 1. **Apertura (1 min, lámina 1).** Empezar con la cifra, no con la agenda: «Este año, un problema que casi nadie ve le costó al norte unos 298 millones de soles.» Luego: «La electricidad viaja por líneas de transmisión, como autos por una carretera. Cuando la carretera se llena, la energía barata no llega y cada zona paga un precio distinto. Eso es la congestión, y quisimos medir cuánto le cuesta al Perú.»
 2. **Contexto, datos y preguntas (2 min, láminas 2 a 7).** El esquema «centro barato, norte caro», el dataset, las dos partes del costo marginal, las 6 preguntas y la maqueta. Las láminas 6 y 7 son la maqueta que pide la rúbrica: señalar que cada caja dice qué pregunta responde.
 3. **Exploración (2 min).** En la pestaña 1: las tarjetas, luego el gráfico de horas por mes («miren la U»), las barras más congestionadas y el mapa de calor por hora. Filtrar el año 2026 para que vean cómo cambian las tarjetas.
-4. **Detalle (0,5 min).** En la pestaña 2, Trujillo 220 ya está elegida: «este es el precio del norte y esta línea, la parte que se debe a la congestión». Mostrar la lámina 9 (los cinco hallazgos) y pasar a H1.
+4. **Detalle (0,5 min).** En la pestaña 2, Trujillo 220 ya está elegida: «este es el precio del norte y esta línea, la parte que se debe a la congestión». Mostrar la lámina 9 (los hallazgos en seis cifras) y pasar a H1.
 
 Antes de presentar: abrir `CongestionCOES.pbix` (sin pulsar Actualizar) y dejar cada pestaña sin filtros extra. Practicar los clics al menos una vez.
 
@@ -315,7 +324,7 @@ Cada hallazgo tiene su pestaña, un guion de unos 2,5 minutos, la demo, las cifr
 
 Intensidad en el corredor norte: 0,1 S/./MWh en 2020 y 29,4 en 2026.
 
-**Dónde está.** En 2020–2021, en zonas aisladas o regionales (Aguaytía, Alto La Luna). Desde 2024, en corredores troncales: Huanza y Planicie (abastecen a Lima), Ica y Punta Lomitas (costa sur-centro), La Niña 500 kV y Agrolmos (norte).
+**Dónde está.** En 2020–2021, en zonas aisladas o regionales (sobre todo Alto La Luna). Desde 2024, en corredores troncales: Huanza y Planicie (abastecen a Lima), Ica y Punta Lomitas (costa sur-centro) y La Niña 500 kV (norte). También aparece Agrolmos, una red local de 60 kV del norte.
 
 **Preguntas probables.**
 
@@ -388,6 +397,7 @@ Intensidad en el corredor norte: 0,1 S/./MWh en 2020 y 29,4 en 2026.
 
 - *¿Qué es una falla en la red troncal?* Una desconexión o recierre de un equipo de 220 kV o más registrado por el COES.
 - *¿Entonces las fallas nunca causan congestión?* Una falla puede causar congestión unas horas. Lo que mostramos es que el pico de 2026 no se explica por más fallas.
+- *¿Y marzo de 2026?* Tuvo casi las mismas horas que mayo (210 y 207) y también pocas fallas (21). Hablamos de mayo y junio porque ahí se concentró el sobrecosto del norte.
 - *¿Por qué importa?* Porque cambia la solución: si fueran fallas, la respuesta sería mantenimiento; como es capacidad, la respuesta es construir transmisión.
 
 **Limitación.** El cruce es mensual, no media hora a media hora.
@@ -525,7 +535,7 @@ Cualquiera del grupo puede responderlas. Si nadie sabe una respuesta, se dice «
 - **¿Esto le sube la luz a mi casa?** No directamente: el costo marginal es el precio entre empresas. **(contexto)** Con el tiempo influye en lo que pagan distribuidoras y grandes clientes.
 - **¿Cómo hicieron el dashboard?** En Power BI, generado por un script que arma el modelo y las páginas. Así se puede reconstruir idéntico y revisar cada cambio.
 - **¿Qué harían con más tiempo?** Tres cosas: cruzar fallas con congestión media hora a media hora, conseguir las fechas previstas de más obras y probar el sobrecosto con otras barras representativas.
-- **¿Por qué un dashboard por hallazgo?** Para que cada pantalla responda una sola pregunta y quien presenta tenga a mano sus cifras y sus límites.
+- **¿Por qué un dashboard por hallazgo?** Para que cada pantalla responda una sola pregunta y quien presenta tenga a mano sus cifras.
 
 ## Cifras para memorizar
 

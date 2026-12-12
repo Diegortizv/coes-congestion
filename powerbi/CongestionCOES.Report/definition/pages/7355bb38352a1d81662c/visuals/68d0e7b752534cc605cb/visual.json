@@ -6,7 +6,7 @@
     "y": 296,
     "z": 5000,
     "height": 424,
-    "width": 1232,
+    "width": 1136,
     "tabOrder": 5000
   },
   "visual": {
@@ -579,7 +579,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Horas con congestión significativa en algún punto de la red. En rojo, la segunda subida (2024–2026).'"
+                  "Value": "'Horas con congestión en algún punto de la red'"
                 }
               }
             },

@@ -6,7 +6,7 @@
     "y": 296,
     "z": 5000,
     "height": 424,
-    "width": 1232,
+    "width": 1136,
     "tabOrder": 5000
   },
   "visual": {
@@ -524,7 +524,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Brecha entre la barra más cara y la más barata (S/./MWh). Si el promedio sube mucho más que la mediana, la culpa es de pocos episodios muy fuertes.'"
+                  "Value": "'Brecha entre la barra más cara y la más barata (S/./MWh)'"
                 }
               }
             },

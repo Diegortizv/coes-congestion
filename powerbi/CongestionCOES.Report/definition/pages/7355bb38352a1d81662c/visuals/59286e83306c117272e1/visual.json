@@ -6,7 +6,7 @@
     "y": 744,
     "z": 6000,
     "height": 304,
-    "width": 1232,
+    "width": 1136,
     "tabOrder": 6000
   },
   "visual": {
@@ -679,7 +679,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Intensidad promedio por corredor de la red troncal (S/./MWh, valor absoluto). El norte se dispara en 2026.'"
+                  "Value": "'Intensidad promedio por corredor (S/./MWh, valor absoluto)'"
                 }
               }
             },

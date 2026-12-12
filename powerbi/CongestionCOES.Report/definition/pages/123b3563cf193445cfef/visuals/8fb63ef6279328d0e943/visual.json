@@ -6,7 +6,7 @@
     "y": 136,
     "z": 2000,
     "height": 136,
-    "width": 400,
+    "width": 602,
     "tabOrder": 2000
   },
   "visual": {
@@ -325,7 +325,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'KPI: Fallas en la red troncal, may–jun 2026. Los meses con más congestión de 2026'"
+                  "Value": "'KPI: Fallas en la red troncal, may–jun 2026. Los dos meses del pico de sobrecosto'"
                 }
               }
             }
@@ -397,7 +397,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Los meses con más congestión de 2026'"
+                  "Value": "'Los dos meses del pico de sobrecosto'"
                 }
               }
             },

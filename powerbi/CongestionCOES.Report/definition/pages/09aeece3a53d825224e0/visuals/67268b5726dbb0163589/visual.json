@@ -324,7 +324,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'KPI: Pagado de más por el norte (M S/). Estimado: congestión en Trujillo 220 kV × energía del norte'"
+                  "Value": "'KPI: Pagado de más por el norte (M S/). Estimado con Trujillo 220 kV'"
                 }
               }
             }
@@ -396,7 +396,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Estimado: congestión en Trujillo 220 kV × energía del norte'"
+                  "Value": "'Estimado con Trujillo 220 kV'"
                 }
               }
             },

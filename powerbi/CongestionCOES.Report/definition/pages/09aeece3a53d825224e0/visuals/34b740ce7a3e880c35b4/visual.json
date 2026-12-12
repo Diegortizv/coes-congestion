@@ -324,7 +324,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'KPI: Costo marginal en Lima (S/./MWh). Promedio en Santa Rosa 220 kV, barra de referencia'"
+                  "Value": "'KPI: Costo marginal en Lima (S/./MWh). Promedio en Santa Rosa 220 kV'"
                 }
               }
             }
@@ -396,7 +396,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Promedio en Santa Rosa 220 kV, barra de referencia'"
+                  "Value": "'Promedio en Santa Rosa 220 kV'"
                 }
               }
             },

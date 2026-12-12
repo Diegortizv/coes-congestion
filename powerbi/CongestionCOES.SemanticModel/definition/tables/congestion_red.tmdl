@@ -1,0 +1,47 @@
+/// Horas con congestión según la red de la barra más afectada en cada media hora.
+table congestion_red
+	lineageTag: b4068dc8-6561-55fd-98f2-2f38287f8af3
+
+	/// Primer día del mes; clave hacia dim_fecha.
+	column fecha_mes
+		dataType: dateTime
+		isHidden
+		formatString: mmm yyyy
+		lineageTag: 1211d048-3f23-55d2-b2c3-c5390156e5c5
+		summarizeBy: none
+		sourceColumn: fecha_mes
+
+	/// Barra con el componente de congestión más alto.
+	column barra
+		dataType: string
+		lineageTag: 38bd14a0-3774-501d-bef7-c348d6cda518
+		summarizeBy: none
+		sourceColumn: barra
+
+	/// Red troncal (220 kV o más) o redes locales.
+	column red
+		dataType: string
+		lineageTag: df4a85ae-b8ba-5efc-99dc-578fdb35edd4
+		summarizeBy: none
+		sourceColumn: red
+
+	/// Horas con congestión significativa.
+	column horas
+		dataType: double
+		isHidden
+		formatString: #,0
+		lineageTag: 8bd0101e-702e-5194-849e-0c1d850653f4
+		summarizeBy: none
+		sourceColumn: horas
+
+	partition congestion_red = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaDatos & "pbi_congestion_red.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Columnas = Table.SelectColumns(Encabezados, {"fecha_mes", "barra", "red", "horas"}),
+				    VaciosANulo = Table.ReplaceValue(Columnas, "", null, Replacer.ReplaceValue, {"fecha_mes", "horas"}),
+				    Tipos = Table.TransformColumnTypes(VaciosANulo, {{"fecha_mes", type datetime}, {"barra", type text}, {"red", type text}, {"horas", type number}}, "en-US")
+				in
+				    Tipos

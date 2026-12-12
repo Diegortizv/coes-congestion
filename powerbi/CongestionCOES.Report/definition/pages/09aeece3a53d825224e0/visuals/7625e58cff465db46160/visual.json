@@ -581,7 +581,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Horas con congestión significativa por mes. Bajó en 2022–2023; en rojo, 2025–2026, cuando vuelve con fuerza.'"
+                  "Value": "'Horas con congestión por mes'"
                 }
               }
             },

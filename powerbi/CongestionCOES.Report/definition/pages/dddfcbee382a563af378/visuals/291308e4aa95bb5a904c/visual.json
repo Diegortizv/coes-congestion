@@ -6,7 +6,7 @@
     "y": 744,
     "z": 6000,
     "height": 304,
-    "width": 1232,
+    "width": 1136,
     "tabOrder": 6000
   },
   "visual": {
@@ -518,7 +518,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Brecha promedio por mes. Los picos son meses con unas pocas medias horas de precios extremos.'"
+                  "Value": "'Brecha promedio por mes (S/./MWh)'"
                 }
               }
             },

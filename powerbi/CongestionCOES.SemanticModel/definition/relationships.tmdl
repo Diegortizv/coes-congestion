@@ -22,6 +22,14 @@ relationship costo_zona_fecha_mes_dim_fecha
 	fromColumn: costo_zona.fecha_mes
 	toColumn: dim_fecha.Fecha
 
+relationship congestion_red_fecha_mes_dim_fecha
+	fromColumn: congestion_red.fecha_mes
+	toColumn: dim_fecha.Fecha
+
+relationship lineas_fecha_mes_dim_fecha
+	fromColumn: lineas.fecha_mes
+	toColumn: dim_fecha.Fecha
+
 relationship cmg_mes_barra_barra_dim_barra
 	fromColumn: cmg_mes_barra.barra
 	toColumn: dim_barra.barra

@@ -324,7 +324,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'KPI: Horas con congestión. Medias horas con alguna barra congestionada (≥ 1 S/./MWh), sumadas'"
+                  "Value": "'KPI: Horas con congestión. Alguna barra con 1 S/./MWh o más'"
                 }
               }
             }
@@ -396,7 +396,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Medias horas con alguna barra congestionada (≥ 1 S/./MWh), sumadas'"
+                  "Value": "'Alguna barra con 1 S/./MWh o más'"
                 }
               }
             },

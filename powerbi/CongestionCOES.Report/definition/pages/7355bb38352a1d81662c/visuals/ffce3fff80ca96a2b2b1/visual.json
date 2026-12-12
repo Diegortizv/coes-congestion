@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "ffce3fff80ca96a2b2b1",
   "position": {
-    "x": 448,
+    "x": 659,
     "y": 136,
     "z": 3000,
     "height": 136,
-    "width": 400,
+    "width": 602,
     "tabOrder": 3000
   },
   "visual": {
@@ -325,7 +325,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'KPI: El piso: horas en 2023. El año con menos congestión del periodo'"
+                  "Value": "'KPI: Horas con congestión, 2023. Con 2022 (324 horas), el piso del periodo'"
                 }
               }
             }
@@ -345,7 +345,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'El piso: horas en 2023'"
+                  "Value": "'Horas con congestión, 2023'"
                 }
               }
             },
@@ -397,7 +397,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'El año con menos congestión del periodo'"
+                  "Value": "'Con 2022 (324 horas), el piso del periodo'"
                 }
               }
             },

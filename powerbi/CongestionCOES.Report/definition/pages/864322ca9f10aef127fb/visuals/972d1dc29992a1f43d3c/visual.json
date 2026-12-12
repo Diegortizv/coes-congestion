@@ -4,10 +4,10 @@
   "position": {
     "x": 608,
     "y": 160,
-    "z": 3000,
+    "z": 5000,
     "height": 888,
     "width": 1264,
-    "tabOrder": 3000
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "columnChart",
@@ -518,7 +518,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'2020–2026. En rojo, 2026.'"
+                  "Value": "'2020–2026. Estimado: congestión en Trujillo 220 kV × energía del área norte. No es cifra oficial.'"
                 }
               }
             },

@@ -92,3 +92,44 @@ print(y.round(1).to_string())
 cz = pd.read_csv(P / "pbi_costo_congestion_zona.csv")
 cz["periodo"] = cz["anio_mes"].str[:4].map(lambda a: "2026" if a == "2026" else "2020–2025")
 cz.to_csv(P / "pbi_costo_congestion_zona.csv", index=False)
+
+# 7. ¿en qué red estuvo la congestión? Cada media hora congestionada se asigna a la barra con el componente más alto
+#    (valor absoluto). Red troncal = barra de 220 kV o más; el resto es red local o regional.
+kv = dim.set_index("barra")["tension_kv"]
+q = s[s["cong_sig"]].copy()
+q["barra"] = q["barra_cong_max"].where(q["cong_max"].abs() >= q["cong_min"].abs(), q["barra_cong_min"])
+SIN_KV = {"PUNTA LOMITAS I": 220, "PUNTA LOMITAS II": 220}   # el nombre del COES no trae la tensión
+q["kv"] = q["barra"].map(kv).fillna(q["barra"].map(SIN_KV))
+print("barras sin tensión:", q.loc[q["kv"].isna(), "barra"].value_counts().to_dict())
+q["red"] = q["kv"].map(lambda v: "Red troncal (220 kV o más)" if v >= 220 else "Redes locales")
+red = q.groupby(["anio_mes", "barra", "red"]).size().div(2).rename("horas").reset_index()
+red["fecha_mes"] = red["anio_mes"] + "-01"
+red["barra"] = red["barra"].replace({"LANIÑA 500": "LA NIÑA 500"})
+red.to_csv(P / "pbi_congestion_red.csv", index=False)
+print(red.assign(a=red["anio_mes"].str[:4]).pivot_table(index="a", columns="red", values="horas", aggfunc="sum"))
+
+# 8. líneas congestionadas según el registro del COES (IEOD, disponible desde nov-2024). Dos circuitos de una misma
+#    línea pueden traslaparse: se unen los intervalos para no contar la misma hora dos veces.
+NOMBRE_LINEA = {"L. CARABAYLLO - CHIMBOTE1": "Carabayllo–Chimbote", "L. HUANZA-CARABAYLLO": "Huanza–Carabayllo",
+                "L. PARAMONGA N. - CHIMBOTE 1": "Paramonga–Chimbote", "L. CONOCOCHA - KIMAN AYLLU": "Conococha–Kiman Ayllu",
+                "L. ÁNGEL - SAN RAFAEL": "Ángel–San Rafael", "L. ICA - DERIVACION": "Ica–Derivación",
+                "L. MEDIO MUNDO - HUACHO": "Medio Mundo–Huacho", "L. ICA - MARCONA": "Ica–Marcona",
+                "L. TRUJILLO NORTE - CHIMBOTE 1": "Trujillo–Chimbote"}
+r = pd.read_csv(P / "registro_congestiones.csv")
+for c in ("inicio", "final"):
+    r[c] = pd.to_datetime(r[c], dayfirst=True)
+r = r[r["inicio"] < "2026-12-01"]
+filas = []
+for (ub, inst_kv), gr in r.assign(k=r["instalacion"].str.extract(r"L-(\d)")[0]).groupby(["ubicacion", "k"]):
+    fin = None
+    for ini, f in gr.sort_values("inicio")[["inicio", "final"]].itertuples(index=False):
+        ini = ini if fin is None else max(ini, fin)
+        if f > ini:
+            filas.append((ini.strftime("%Y-%m-01"), ub, inst_kv, (f - ini).total_seconds() / 3600))
+        fin = f if fin is None else max(fin, f)
+lin = pd.DataFrame(filas, columns=["fecha_mes", "ub", "k", "horas"])
+KV = {"5": 500, "2": 220, "1": 138, "6": 60}
+lin["linea"] = [f"{NOMBRE_LINEA.get(u, u.removeprefix('L. ').title())} {KV.get(k, '')} kV" for u, k in zip(lin["ub"], lin["k"])]
+lin = lin.groupby(["fecha_mes", "linea"], as_index=False)["horas"].sum().round(2)
+lin.to_csv(P / "pbi_lineas_congestionadas.csv", index=False)
+print(lin[lin["fecha_mes"] >= "2026"].groupby("linea")["horas"].sum().nlargest(10))

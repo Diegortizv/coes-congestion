@@ -6,7 +6,7 @@
     "y": 296,
     "z": 5000,
     "height": 424,
-    "width": 1232,
+    "width": 1136,
     "tabOrder": 5000
   },
   "visual": {
@@ -60,12 +60,11 @@
                       "Entity": "obras"
                     }
                   },
-                  "Property": "tipo"
+                  "Property": "Tecnología"
                 }
               },
-              "queryRef": "obras.tipo",
-              "nativeQueryRef": "tipo",
-              "displayName": "Tipo"
+              "queryRef": "obras.Tecnología",
+              "nativeQueryRef": "Tecnología"
             }
           ]
         }
@@ -98,47 +97,6 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#6A4CE2'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "obras"
-                          }
-                        },
-                        "Property": "tipo"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Transmisión integrada'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
                       "Value": "'#00B894'"
                     }
                   }
@@ -159,12 +117,12 @@
                             "Entity": "obras"
                           }
                         },
-                        "Property": "tipo"
+                        "Property": "Tecnología"
                       }
                     },
                     "Right": {
                       "Literal": {
-                        "Value": "'Central nueva: Eolica'"
+                        "Value": "'Eólica'"
                       }
                     }
                   }
@@ -200,12 +158,12 @@
                             "Entity": "obras"
                           }
                         },
-                        "Property": "tipo"
+                        "Property": "Tecnología"
                       }
                     },
                     "Right": {
                       "Literal": {
-                        "Value": "'Central nueva: Solar'"
+                        "Value": "'Solar'"
                       }
                     }
                   }
@@ -241,12 +199,12 @@
                             "Entity": "obras"
                           }
                         },
-                        "Property": "tipo"
+                        "Property": "Tecnología"
                       }
                     },
                     "Right": {
                       "Literal": {
-                        "Value": "'Central nueva: Hidroelectrica'"
+                        "Value": "'Hidroeléctrica'"
                       }
                     }
                   }
@@ -282,12 +240,12 @@
                             "Entity": "obras"
                           }
                         },
-                        "Property": "tipo"
+                        "Property": "Tecnología"
                       }
                     },
                     "Right": {
                       "Literal": {
-                        "Value": "'Central nueva: Termoelectrica'"
+                        "Value": "'Térmica'"
                       }
                     }
                   }
@@ -679,7 +637,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'MW de centrales que entraron en operación comercial, por año y tipo. Verde = eólica, amarillo = solar.'"
+                  "Value": "'MW en operación comercial, por año y tipo'"
                 }
               }
             },

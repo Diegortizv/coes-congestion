@@ -6,7 +6,7 @@
     "y": 744,
     "z": 6000,
     "height": 304,
-    "width": 1232,
+    "width": 1136,
     "tabOrder": 6000
   },
   "visual": {
@@ -518,7 +518,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Norte, mes a mes 2025–2026. Mayo y junio de 2026 suman S/ 224 M: se saturó el enlace Carabayllo–Chimbote 500 kV.'"
+                  "Value": "'Millones de soles por mes. Mayo y junio de 2026 suman S/ 224 M.'"
                 }
               }
             },

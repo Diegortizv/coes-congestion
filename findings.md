@@ -18,9 +18,9 @@ limitación.
 | 2025 | 812 | 9,3 % |
 | 2026 (ene–nov) | 1 030 | 12,8 % |
 
-En 2020–2021 la congestión estaba sobre todo en zonas aisladas o regionales (Aguaytía, Alto La Luna). Desde 2024
+En 2020–2021 la congestión estaba sobre todo en zonas aisladas o regionales (sobre todo Alto La Luna). Desde 2024
 vuelve a crecer, pero en corredores de la red troncal: Huanza y Planicie (abastecimiento de Lima), Ica y Punta
-Lomitas (costa sur-centro) y La Niña 500 kV y Agrolmos (norte).
+Lomitas (costa sur-centro) y La Niña 500 kV (norte). También aparece Agrolmos, una red local de 60 kV del norte.
 
 **Limitación.** "Congestión significativa" = alguna barra con componente de congestión de al menos 1 S/./MWh en
 esa media hora. Con otro umbral cambian las horas, no la forma de la curva.

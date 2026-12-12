@@ -6,7 +6,7 @@ Genera tres PNG en docs/img/ que usa la presentación (láminas 6 y 7):
   maqueta_aclaratorio.png   página Cierre con los 4 pasos del storytelling
 
 Las formas de los minigráficos son ilustrativas: una maqueta se dibuja antes de
-tener los datos. Las únicas cifras reales son las del cierre (S/ 298 M, 224 M, 8,5x).
+tener los datos. Las únicas cifras reales son las del cierre (S/ 298 M, S/ 224 M y 20 meses).
 
 Uso:  uv run python scripts/build_maquetas.py
 """
@@ -26,7 +26,7 @@ CLARO, BORDE, ROSA, BLANCO = "#F3F4F6", "#D5D9DE", "#FCEBEB", "#FFFFFF"
 TINTA_SUAVE = "#9AA3AD"   # formas ilustrativas en gris
 GRIS_MEDIO = "#B8C0C8"
 AZULES = ["#2F3E4E", "#5D7389", "#9DB0C2"]   # tres corredores
-ROJOS = ["#FFFFFF", "#F6C9C9", "#EC8E8E", "#D93A3B", "#9E1F20"]
+ESCALA = ["#FFFFFF", "#DDE2E7", "#B8C0C8", "#8A99A8", "#5D7389"]   # una sola escala de gris
 
 plt.rcParams["font.family"] = ["Calibri", "DejaVu Sans"]
 DPI = 200
@@ -54,12 +54,12 @@ def texto(ax, x, y, s, size=10, color=FOCO, bold=False, ha="left", va="top", **k
 
 
 def chip(ax, x_der, y, etiquetas):
-    """Píldoras rojas con la pregunta que responde el visual, alineadas a la derecha."""
+    """Píldoras con la pregunta que responde el visual, alineadas a la derecha."""
     x = x_der
     for et in reversed(etiquetas):
         w = 0.1 + 0.075 * len(et)
         x -= w
-        caja(ax, x, y, w, 0.24, fill=ROJO, borde=ROJO, r=0.11, z=4)
+        caja(ax, x, y, w, 0.24, fill=FOCO, borde=FOCO, r=0.11, z=4)
         texto(ax, x + w / 2, y + 0.125, et, size=8.5, color=BLANCO, bold=True, ha="center", va="center")
         x -= 0.06
 
@@ -179,7 +179,7 @@ def exploratorio():
         for c in range(cols):
             k = int(np.clip(intensidad[c] * 4.2, 0, 4))
             ax.add_patch(Rectangle((gx + 0.75 + c * cw, gy + f * ch), cw * 0.92, ch * 0.88,
-                                   fc=ROJOS[k], ec=BORDE if k == 0 else "none", lw=0.4, zorder=3))
+                                   fc=ESCALA[k], ec=BORDE if k == 0 else "none", lw=0.4, zorder=3))
 
     fig.savefig(OUT / "maqueta_exploratorio.png", facecolor=BLANCO)
     plt.close(fig)
@@ -195,30 +195,38 @@ def hallazgo():
     texto(ax, 0.2, 0.42, "Título que ya dice la conclusión", size=14, bold=True)
 
     # tres tarjetas con las cifras
-    tw = 1.22
+    tw = (W - 0.4 - 0.24) / 3
     for i in range(3):
-        numero_tarjeta(ax, 0.2 + i * (tw + 0.1), 0.9, tw, 0.78, "Cifra", rojo=(i == 2), valor="000")
+        numero_tarjeta(ax, 0.2 + i * (tw + 0.12), 0.9, tw, 0.78, "Cifra", rojo=(i == 2), valor="000")
+
+    izq, der = 3.45, W - 0.4 - 3.45 - 0.12
+    xd = 0.2 + izq + 0.12
 
     # gráfico principal
-    gx, gy, gw, gh = panel(ax, 0.2, 1.8, 3.86, 1.65, "Gráfico principal: responde la pregunta")
+    gx, gy, gw, gh = panel(ax, 0.2, 1.8, izq, 1.55, "Principal: responde la pregunta")
     vals = [0.9, 0.75, 0.3, 0.32, 0.55, 0.65, 0.85]
-    columnas(ax, gx, gy, gw, gh, vals, [GRIS_MEDIO] * 6 + [ROJO], gap=0.35)
+    columnas(ax, gx, gy, gw, gh, vals, [GRIS_MEDIO] * 4 + [ROJO] * 3, gap=0.35)
 
     # gráfico de detalle
-    gx, gy, gw, gh = panel(ax, 0.2, 3.55, 3.86, 1.03, "Gráfico de detalle: cuándo o dónde")
+    gx, gy, gw, gh = panel(ax, 0.2, 3.47, izq, 1.1, "Detalle: cuándo o dónde")
     xs = np.linspace(gx, gx + gw, 24)
     forma = np.exp(-((np.arange(24) - 19) ** 2) / 8) + 0.5 * np.exp(-((np.arange(24) - 12) ** 2) / 6)
     ys = gy + gh - gh * (0.1 + 0.75 * forma / forma.max())
     eje_base(ax, gx, gy, gw, gh)
     ax.plot(xs, ys, color=FOCO, lw=1.6, zorder=4)
 
-    # panel guía
-    caja(ax, 4.18, 0.9, 1.62, 3.68, fill=BLANCO, borde=BORDE, lw=1.2)
-    texto(ax, 4.3, 1.02, "Panel guía", size=10, bold=True)
-    for i, et in enumerate(["Qué muestra", "Cómo leerlo", "La cifra", "Cómo defenderlo", "Limitación"]):
-        y = 1.42 + i * 0.62
-        texto(ax, 4.3, y, et, size=8.5, bold=True, color=GRIS)
-        lineas_texto(ax, 4.3, y + 0.24, 1.36, 2, sep=0.16)
+    # dos gráficos que muestran el porqué
+    gx, gy, gw, gh = panel(ax, xd, 1.8, der, 1.55, "El porqué")
+    pilas = [(0.2, 0.75), (0.1, 0.7), (0.12, 0.18), (0.2, 0.12), (0.3, 0.28), (0.5, 0.2), (0.6, 0.3)]
+    paso_x = gw / len(pilas)
+    eje_base(ax, gx, gy, gw, gh)
+    for i, (a, b) in enumerate(pilas):
+        for base, v, c in [(0, a, ROJO), (a, b, GRIS_MEDIO)]:
+            ax.add_patch(Rectangle((gx + i * paso_x + paso_x * 0.17, gy + gh - (base + v) * gh), paso_x * 0.66, v * gh,
+                                   fc=c, ec=BLANCO, lw=0.6, zorder=3))
+    gx, gy, gw, gh = panel(ax, xd, 3.47, der, 1.1, "Un caso concreto")
+    for i, (l, c) in enumerate([(1.0, ROJO), (0.5, GRIS_MEDIO), (0.3, GRIS_MEDIO)]):
+        ax.add_patch(Rectangle((gx, gy + i * gh / 3), gw * l, gh / 3 * 0.68, fc=c, ec="none", zorder=3))
 
     fig.savefig(OUT / "maqueta_hallazgo.png", facecolor=BLANCO)
     plt.close(fig)
@@ -242,12 +250,12 @@ def aclaratorio():
     paso(ax, W - 0.32, 0.32, 1)
 
     # cifras clave
-    caja(ax, 0.2, 1.22, 1.55, 3.33, fill=BLANCO, borde=BORDE, lw=1.2)
-    for i, (v, et) in enumerate([("S/ 298 M", "2026, ene–nov"), ("S/ 224 M", "solo mayo–junio"),
-                                 ("8,5×", "vs. 2025")]):
-        y = 1.36 + i * 1.03
-        texto(ax, 0.33, y, v, size=17, bold=True, color=ROJO)
-        texto(ax, 0.33, y + 0.42, et, size=8.5, color=GRIS)
+    for i, (v, et, c) in enumerate([("S/ 298 M", "norte, 2026", ROJO), ("S/ 224 M", "solo mayo–junio", ROJO),
+                                    ("20 meses", "retraso de COYA", FOCO)]):
+        y = 1.22 + i * 1.13
+        caja(ax, 0.2, y, 1.55, 1.07, fill=BLANCO, borde=BORDE, lw=1.2)
+        texto(ax, 0.33, y + 0.16, et, size=8.5, color=GRIS)
+        texto(ax, 0.33, y + 0.44, v, size=17, bold=True, color=c)
 
     # 2-4. un solo gráfico
     x0, y0, w0, h0 = 1.88, 1.22, W - 2.08, 3.33

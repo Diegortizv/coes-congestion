@@ -32,7 +32,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Las fallas no explican el pico de 2026: en sus meses más congestionados hubo pocas fallas en la red troncal",
+                    "value": "Las fallas no explican el pico de 2026: en mayo y junio hubo pocas fallas en la red troncal",
                     "textStyle": {
                       "fontFamily": "Segoe UI Bold",
                       "fontSize": "20pt",
@@ -178,7 +178,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'EXPLORACIÓN · PREGUNTA 4: Las fallas no explican el pico de 2026: en sus meses más congestionados hubo pocas fallas en la red troncal'"
+                  "Value": "'EXPLORACIÓN · PREGUNTA 4: Las fallas no explican el pico de 2026: en mayo y junio hubo pocas fallas en la red troncal'"
                 }
               }
             }

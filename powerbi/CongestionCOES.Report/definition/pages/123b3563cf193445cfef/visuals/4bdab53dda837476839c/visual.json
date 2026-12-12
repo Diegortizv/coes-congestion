@@ -6,7 +6,7 @@
     "y": 744,
     "z": 6000,
     "height": 304,
-    "width": 1232,
+    "width": 1136,
     "tabOrder": 6000
   },
   "visual": {
@@ -432,7 +432,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Mismo eje de meses que arriba. En mayo–junio de 2026 hubo de las cifras más bajas del año.'"
+                  "Value": "'Mismos meses que arriba'"
                 }
               }
             },
@@ -557,6 +557,55 @@
                       }
                     ]
                   ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      },
+      {
+        "name": "Filterd4eb80c6f7b841e8cadcc52a",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Metricas"
+              }
+            },
+            "Property": "CMg Lima"
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "m",
+              "Entity": "Metricas",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Comparison": {
+                  "ComparisonKind": 2,
+                  "Left": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Source": "m"
+                        }
+                      },
+                      "Property": "CMg Lima"
+                    }
+                  },
+                  "Right": {
+                    "Literal": {
+                      "Value": "1L"
+                    }
+                  }
                 }
               }
             }

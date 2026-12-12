@@ -102,6 +102,26 @@ table Metricas
 		formatString: 0
 		lineageTag: 51adca0a-bf90-5c5c-ad99-49e5b01e59fc
 
+	/// Plazo del contrato del enlace COYA 500 kV, firmado el 29 de enero de 2018.
+	measure 'Plazo COYA (meses)' = VAR Previsto = CALCULATE ( MIN ( 'obras'[fecha] ), REMOVEFILTERS ( 'obras' ), REMOVEFILTERS ( 'dim_fecha' ), 'obras'[tipo] = "Obra planificada", CONTAINSSTRING ( 'obras'[nombre], "COYA" ) ) RETURN DATEDIFF ( DATE ( 2018, 1, 29 ), Previsto, MONTH )
+		formatString: 0
+		lineageTag: 36567b36-fd00-55bb-9477-c7cc6401263a
+
+	/// Horas con congestión, según la red de la barra más afectada.
+	measure 'Horas por Tipo de Red' = SUM ( 'congestion_red'[horas] )
+		formatString: #,0
+		lineageTag: eed404e9-9027-5343-be24-328aaf4af449
+
+	/// Horas en que el COES registró la línea congestionada.
+	measure 'Horas Línea Congestionada' = SUM ( 'lineas'[horas] )
+		formatString: #,0
+		lineageTag: 8ccfc3d5-cbf0-53fc-b200-6e644af9c5b3
+
+	/// MW eólicos y solares que entraron desde 2023, acumulados.
+	measure 'MW Renovables Acumulados' = VAR Hasta = MAX ( 'dim_fecha'[Fecha] ) RETURN CALCULATE ( SUM ( 'obras'[potencia_mw] ), REMOVEFILTERS ( 'dim_fecha' ), 'dim_fecha'[Fecha] >= DATE ( 2023, 1, 1 ), 'dim_fecha'[Fecha] <= Hasta, 'obras'[Tecnología] IN { "Eólica", "Solar" } )
+		formatString: #,0
+		lineageTag: c9e6b588-9fbd-550a-8e05-7a948cc0b35f
+
 	partition Metricas = m
 		mode: import
 		source =

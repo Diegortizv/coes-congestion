@@ -6,7 +6,7 @@
     "y": 296,
     "z": 5000,
     "height": 424,
-    "width": 1232,
+    "width": 1136,
     "tabOrder": 5000
   },
   "visual": {
@@ -597,7 +597,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Sobrecosto estimado por año y zona (millones de soles). Bajo cero: la zona pagó menos porque su energía barata quedó atrapada.'"
+                  "Value": "'Sobrecosto estimado por año y zona (millones de soles). Bajo cero = la zona pagó menos.'"
                 }
               }
             },

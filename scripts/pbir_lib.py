@@ -333,13 +333,12 @@ def formato_tabla() -> dict:
 
 
 def matriz(filas: F, columnas: F, valor: F, *, titulo: str, subtitulo: str, alt: str,
-           filtros: list[dict] | None = None, ancho_col: int = 64) -> dict:
+           filtros: list[dict] | None = None, relleno: int = 3) -> dict:
     objetos = formato_tabla()
     objetos["rowHeaders"] = [props(fontSize=lit(10), fontColor=color(TXT1))]
     # sin totales: la matriz compara celdas; el total de cada causa ya está en "¿Por qué ocurren?"
     objetos["subTotals"] = [props(rowSubtotals=lit(False), columnSubtotals=lit(False))]
-    objetos["columnHeaders"][0]["properties"]["autoSizeColumnWidth"] = lit(False)
-    objetos["columnHeaders"][0]["properties"]["defaultColumnWidth"] = lit(ancho_col)
+    objetos["grid"] = [props(rowPadding=lit(relleno))]
     objetos["values"].append(gradiente(valor))
     v = {"visualType": "pivotTable",
          "query": {"queryState": {"Rows": {"projections": [filas.proy()]},

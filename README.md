@@ -83,12 +83,13 @@ Un solo reporte con 9 páginas, una por bloque de la presentación:
    nuevas. Filtros de año y corredor.
 2. **Detalle por barra**: precio y componentes mes a mes de la barra elegida (empieza en Trujillo 220).
 3. **Fallas y congestión**: horas con congestión y fallas en la red troncal por mes, en el mismo eje (pregunta 4).
-4. **H1 a H5**: una página por hallazgo, con el mismo esquema: título con la conclusión, 3 KPIs, 2 gráficos y un panel
-   de guía para quien presenta (qué muestra, cómo leerlo, cifra para recordar, cómo defenderlo, limitación).
+4. **H1 a H5**: una página por hallazgo, con el mismo esquema: título con la conclusión, 3 KPIs, 2 gráficos
+   a la izquierda (principal y detalle) y los que muestran el porqué a la derecha.
 5. **Cierre**: el mensaje con la acción ("Acelerar la transmisión hacia el norte") y el sobrecosto mensual del norte
    con 2026 en rojo.
 
-La presentación (`entrega/Presentacion_Congestion_COES.pptx`) se genera con `scripts/build_deck.js` a partir de capturas del reporte.
+La presentación (`entrega/Presentacion_Congestion_COES.pptx`) se genera con `scripts/build_deck.py` a partir de capturas del reporte y
+de la plantilla de PowerPoint de la UTEC, que no está en el repositorio.
 
 Estilo: lienzo gris claro, tarjetas blancas y rojo reservado para el problema (norte, 2026, sobrecosto).
 

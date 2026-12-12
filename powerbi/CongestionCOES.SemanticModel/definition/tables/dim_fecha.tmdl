@@ -42,6 +42,12 @@ table dim_fecha
 		lineageTag: 9c88597c-e606-55de-93fd-78a5fba9f661
 		summarizeBy: none
 
+	/// Separa el pico de mayo–junio de 2026 del resto.
+	column Tramo = IF ( YEAR ( 'dim_fecha'[Fecha] ) = 2026 && MONTH ( 'dim_fecha'[Fecha] ) IN { 5, 6 }, "Mayo y junio de 2026", "Los demás meses" )
+		dataType: string
+		lineageTag: f9dc32e2-6e10-5afc-876f-674a3a7ccbaf
+		summarizeBy: none
+
 	/// Lluvias (dic-abr) o estiaje (may-nov).
 	column Temporada = IF ( MONTH ( 'dim_fecha'[Fecha] ) IN { 12, 1, 2, 3, 4 }, "Lluvias", "Estiaje" )
 		dataType: string

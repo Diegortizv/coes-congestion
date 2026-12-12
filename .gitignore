@@ -7,11 +7,10 @@ _chunks/
 powerbi/**/.pbi/localSettings.json
 powerbi/**/.pbi/cache.abf
 
-# Paquete para el equipo (pbix con datos incluidos)
-entrega/*.pbix
-
 # pbix local con datos (se reparte aparte) y material del curso
 *.pbix
+# el entregable sí se versiona
+!entrega/CongestionCOES.pbix
 rubrica/
 ~$*
 .mcp.json

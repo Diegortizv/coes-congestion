@@ -58,6 +58,12 @@ table obras
 		summarizeBy: none
 		sourceColumn: fecha_mes
 
+	/// Tecnología de la central nueva.
+	column Tecnología = SWITCH ( 'obras'[tipo], "Central nueva: Eolica", "Eólica", "Central nueva: Solar", "Solar", "Central nueva: Hidroelectrica", "Hidroeléctrica", "Central nueva: Termoelectrica", "Térmica" )
+		dataType: string
+		lineageTag: 2a0188e1-f615-51a3-bb83-4c8afbef6540
+		summarizeBy: none
+
 	partition obras = m
 		mode: import
 		source =

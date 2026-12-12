@@ -35,7 +35,7 @@ Las maquetas se dibujan con matplotlib (`scripts/build_maquetas.py`). Las formas
 
 ![Maqueta de una página de hallazgo](img/maqueta_hallazgo.png)
 
-Misma estructura en todas: título que ya dice la conclusión, tres tarjetas con las cifras, un gráfico principal que responde la pregunta, un gráfico de detalle (cuándo o dónde) y un panel guía con qué muestra, cómo leerlo, la cifra, cómo defenderlo y la limitación.
+Misma estructura en todas: título que ya dice la conclusión, tres tarjetas con las cifras, un gráfico principal que responde la pregunta, un gráfico de detalle (cuándo o dónde) y, a la derecha, los gráficos que muestran el porqué.
 
 ## Dashboard aclaratorio (storytelling): los 4 pasos
 

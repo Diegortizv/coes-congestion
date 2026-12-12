@@ -732,7 +732,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cuánto mueve la congestión el precio de cada barra clave (S/./MWh, valor absoluto). Color = corredor.'"
+                  "Value": "'Congestión promedio (S/./MWh, valor absoluto)'"
                 }
               }
             },
@@ -769,7 +769,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "Filter0af0eaa3579b842061e7073c",
+        "name": "Filter434e1f6c88b58274e21c49df",
         "field": {
           "Column": {
             "Expression": {
@@ -836,7 +836,7 @@
                         }
                       }
                     ],
-                    "Top": 12
+                    "Top": 10
                   }
                 }
               }

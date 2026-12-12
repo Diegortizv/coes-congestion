@@ -1,0 +1,40 @@
+/// Horas congestionadas por línea según el registro del COES (IEOD, desde noviembre de 2024).
+table lineas
+	lineageTag: c82bad10-96fe-5ff3-99ce-682a1f9c2fb4
+
+	/// Primer día del mes; clave hacia dim_fecha.
+	column fecha_mes
+		dataType: dateTime
+		isHidden
+		formatString: mmm yyyy
+		lineageTag: 3e97c75c-8875-5ba3-b8c7-3483d7848998
+		summarizeBy: none
+		sourceColumn: fecha_mes
+
+	/// Línea de transmisión y tensión.
+	column linea
+		dataType: string
+		lineageTag: f3f68549-08ff-56d2-a6af-fcd679ea764f
+		summarizeBy: none
+		sourceColumn: linea
+
+	/// Horas registradas con congestión.
+	column horas
+		dataType: double
+		isHidden
+		formatString: #,0
+		lineageTag: 613d9ccb-a625-5e29-9bf7-0c4030546686
+		summarizeBy: none
+		sourceColumn: horas
+
+	partition lineas = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaDatos & "pbi_lineas_congestionadas.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Columnas = Table.SelectColumns(Encabezados, {"fecha_mes", "linea", "horas"}),
+				    VaciosANulo = Table.ReplaceValue(Columnas, "", null, Replacer.ReplaceValue, {"fecha_mes", "horas"}),
+				    Tipos = Table.TransformColumnTypes(VaciosANulo, {{"fecha_mes", type datetime}, {"linea", type text}, {"horas", type number}}, "en-US")
+				in
+				    Tipos

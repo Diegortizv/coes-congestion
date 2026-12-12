@@ -11,6 +11,8 @@ ref table eventos
 ref table obras
 ref table costo_zona
 ref table dim_barra
+ref table congestion_red
+ref table lineas
 ref table dim_fecha
 ref table Metricas
 

@@ -6,7 +6,7 @@
     "y": 744,
     "z": 6000,
     "height": 304,
-    "width": 1232,
+    "width": 1136,
     "tabOrder": 6000
   },
   "visual": {
@@ -432,7 +432,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Con energía cara (2022–2023 y 2026), un mismo nivel de congestión cuesta más soles.'"
+                  "Value": "'Costo marginal promedio por mes (S/./MWh)'"
                 }
               }
             },

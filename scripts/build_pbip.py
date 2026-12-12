@@ -4,7 +4,7 @@ Páginas:
   1. Exploración        (¿dónde y cuándo se congestiona la red?) — franja de 5 KPIs, 4 gráficos, filtros.
   2. Detalle por barra  (KPIs, línea y tabla mes a mes de una barra elegida).
   H1–H5                 una página por hallazgo de findings.md, para que cada grupo presente la suya:
-                        mensaje como título, 3 KPIs, gráfico principal, gráfico de apoyo y guía de lectura.
+                        mensaje como título, 3 KPIs, gráfico principal, gráfico de apoyo y, a la derecha, el porqué.
   Cierre                (storytelling: un mensaje, una acción, un gráfico con anotación).
 
 Después de generar: powerbi-report-author validate powerbi/CongestionCOES.Report
@@ -140,6 +140,23 @@ TABLAS = {
         ("corredor", "string", None, False, "Corredor (solo barras clave)."),
         ("es_clave", "boolean", None, True, "Barra clave para la historia."),
     ]),
+    "congestion_red": ("pbi_congestion_red.csv", "Horas con congestión según la red de la barra más afectada en cada media hora.", [
+        ("fecha_mes", "dateTime", "mmm yyyy", True, "Primer día del mes; clave hacia dim_fecha."),
+        ("barra", "string", None, False, "Barra con el componente de congestión más alto."),
+        ("red", "string", None, False, "Red troncal (220 kV o más) o redes locales."),
+        ("horas", "double", "#,0", True, "Horas con congestión significativa."),
+    ]),
+    "lineas": ("pbi_lineas_congestionadas.csv", "Horas congestionadas por línea según el registro del COES (IEOD, desde noviembre de 2024).", [
+        ("fecha_mes", "dateTime", "mmm yyyy", True, "Primer día del mes; clave hacia dim_fecha."),
+        ("linea", "string", None, False, "Línea de transmisión y tensión."),
+        ("horas", "double", "#,0", True, "Horas registradas con congestión."),
+    ]),
+}
+# columnas calculadas (nombre, DAX, tipo, descripción)
+CALCULADAS = {
+    "obras": [("Tecnología", "SWITCH ( 'obras'[tipo], \"Central nueva: Eolica\", \"Eólica\", \"Central nueva: Solar\", \"Solar\", "
+               "\"Central nueva: Hidroelectrica\", \"Hidroeléctrica\", \"Central nueva: Termoelectrica\", \"Térmica\" )",
+               "string", "Tecnología de la central nueva.")],
 }
 M_TIPO = {"string": "type text", "int64": "Int64.Type", "double": "type number", "dateTime": "type datetime",
           "boolean": "type logical"}
@@ -165,6 +182,10 @@ MEDIDAS = [
     ("Obras de 500 kV", "CALCULATE ( COUNTROWS ( 'obras' ), 'obras'[tipo] = \"Transmisión integrada\", 'obras'[tension_kv] >= 500 )", "#,0", "Obras de transmisión de 500 kV integradas al SEIN."),
     ("Diferencia Mediana", "AVERAGE ( 'cmg_mes_sistema'[diferencia_mediana] )", "#,0", "Mediana mensual de la diferencia entre la barra más cara y la más barata, promediada (S/./MWh)."),
     ("Retraso COYA (meses)", "VAR Previsto = CALCULATE ( MIN ( 'obras'[fecha] ), REMOVEFILTERS ( 'obras' ), REMOVEFILTERS ( 'dim_fecha' ), 'obras'[tipo] = \"Obra planificada\", CONTAINSSTRING ( 'obras'[nombre], \"COYA\" ) ) VAR Real = CALCULATE ( MIN ( 'obras'[fecha] ), REMOVEFILTERS ( 'obras' ), REMOVEFILTERS ( 'dim_fecha' ), 'obras'[tipo] = \"Obra con retraso\", CONTAINSSTRING ( 'obras'[nombre], \"COYA\" ) ) RETURN DATEDIFF ( Previsto, Real, MONTH )", "0", "Meses entre la fecha prevista del enlace COYA 500 kV (contrato + 46 meses) y su operación comercial."),
+    ("Plazo COYA (meses)", "VAR Previsto = CALCULATE ( MIN ( 'obras'[fecha] ), REMOVEFILTERS ( 'obras' ), REMOVEFILTERS ( 'dim_fecha' ), 'obras'[tipo] = \"Obra planificada\", CONTAINSSTRING ( 'obras'[nombre], \"COYA\" ) ) RETURN DATEDIFF ( DATE ( 2018, 1, 29 ), Previsto, MONTH )", "0", "Plazo del contrato del enlace COYA 500 kV, firmado el 29 de enero de 2018."),
+    ("Horas por Tipo de Red", "SUM ( 'congestion_red'[horas] )", "#,0", "Horas con congestión, según la red de la barra más afectada."),
+    ("Horas Línea Congestionada", "SUM ( 'lineas'[horas] )", "#,0", "Horas en que el COES registró la línea congestionada."),
+    ("MW Renovables Acumulados", "VAR Hasta = MAX ( 'dim_fecha'[Fecha] ) RETURN CALCULATE ( SUM ( 'obras'[potencia_mw] ), REMOVEFILTERS ( 'dim_fecha' ), 'dim_fecha'[Fecha] >= DATE ( 2023, 1, 1 ), 'dim_fecha'[Fecha] <= Hasta, 'obras'[Tecnología] IN { \"Eólica\", \"Solar\" } )", "#,0", "MW eólicos y solares que entraron desde 2023, acumulados."),
 ]
 
 
@@ -177,6 +198,9 @@ def tmdl_tabla(nombre: str, archivo: str, desc: str, cols: list) -> str:
         if fmt:
             out.append(f"\t\tformatString: {fmt}")
         out += [f"\t\tlineageTag: {tag('c', nombre, c)}", "\t\tsummarizeBy: none", f"\t\tsourceColumn: {c}", ""]
+    for c, expr, dt, d in CALCULADAS.get(nombre, []):
+        out += [f"\t/// {d}", f"\tcolumn {c} = {expr}", f"\t\tdataType: {dt}",
+                f"\t\tlineageTag: {tag('c', nombre, c)}", "\t\tsummarizeBy: none", ""]
     nombres = ", ".join(f'"{c[0]}"' for c in cols)
     no_texto = ", ".join(f'"{c[0]}"' for c in cols if c[1] != "string")
     tipos = ", ".join(f'{{"{c[0]}", {M_TIPO[c[1]]}}}' for c in cols)
@@ -197,6 +221,7 @@ def tmdl_fecha() -> str:
         ("Mes", "MONTH ( 'dim_fecha'[Fecha] )", "int64", "0", True, None, "Número de mes."),
         ("Mes Corto", "SWITCH ( MONTH ( 'dim_fecha'[Fecha] ), 1, \"Ene\", 2, \"Feb\", 3, \"Mar\", 4, \"Abr\", 5, \"May\", 6, \"Jun\", 7, \"Jul\", 8, \"Ago\", 9, \"Sep\", 10, \"Oct\", 11, \"Nov\", 12, \"Dic\" )", "string", None, False, "Mes", "Mes abreviado."),
         ("Inicio de Mes", "DATE ( YEAR ( 'dim_fecha'[Fecha] ), MONTH ( 'dim_fecha'[Fecha] ), 1 )", "dateTime", "mmm yyyy", False, None, "Primer día del mes."),
+        ("Tramo", "IF ( YEAR ( 'dim_fecha'[Fecha] ) = 2026 && MONTH ( 'dim_fecha'[Fecha] ) IN { 5, 6 }, \"Mayo y junio de 2026\", \"Los demás meses\" )", "string", None, False, None, "Separa el pico de mayo–junio de 2026 del resto."),
         ("Temporada", "IF ( MONTH ( 'dim_fecha'[Fecha] ) IN { 12, 1, 2, 3, 4 }, \"Lluvias\", \"Estiaje\" )", "string", None, False, None, "Lluvias (dic-abr) o estiaje (may-nov)."),
     ]
     out = ["/// Calendario diario 2020-2027.", "table dim_fecha", f"\tlineageTag: {tag('t', 'dim_fecha')}",
@@ -235,6 +260,8 @@ RELACIONES = [("cmg_mes_sistema", "fecha_mes", "dim_fecha", "Fecha"),
               ("eventos", "fecha", "dim_fecha", "Fecha"),
               ("obras", "fecha_mes", "dim_fecha", "Fecha"),
               ("costo_zona", "fecha_mes", "dim_fecha", "Fecha"),
+              ("congestion_red", "fecha_mes", "dim_fecha", "Fecha"),
+              ("lineas", "fecha_mes", "dim_fecha", "Fecha"),
               ("cmg_mes_barra", "barra", "dim_barra", "barra"),
               ("cmg_hora_barra", "barra", "dim_barra", "barra")]
 
@@ -282,6 +309,11 @@ CORREDOR = F("dim_barra", "corredor", nombre="Corredor")
 BARRA = F("dim_barra", "barra", nombre="Barra")
 HORA = F("cmg_hora_barra", "hora", nombre="Hora del día")
 TIPO_OBRA = F("obras", "tipo", nombre="Tipo")
+TECNOLOGIA = F("obras", "Tecnología")
+TRAMO = F("dim_fecha", "Tramo", nombre="Meses")
+MES_CORTO = F("dim_fecha", "Mes Corto", nombre="Mes")
+RED = F("congestion_red", "red", nombre="Red")
+LINEA = F("lineas", "linea", nombre="Línea")
 NOMBRE_OBRA = F("obras", "nombre", nombre="Obra o hito")
 FECHA_OBRA = F("obras", "fecha", nombre="Fecha")
 PERIODO = F("cmg_mes_sistema", "periodo", nombre="Periodo")
@@ -289,11 +321,10 @@ ES_CLAVE = F("dim_barra", "es_clave")
 ZONA = F("costo_zona", "zona", nombre="Zona")
 PERIODO_COSTO = F("costo_zona", "periodo", nombre="Periodo")
 FECHA_MES_COSTO = F("costo_zona", "fecha_mes", nombre="Mes")
-COLOR_OBRA = {"Transmisión integrada": "#6A4CE2", "Central nueva: Eolica": "#00B894", "Central nueva: Solar": "#F2A600",
-              "Central nueva: Hidroelectrica": "#257DE0", "Central nueva: Termoelectrica": "#EE7FAC"}
+COLOR_TEC = {"Eólica": "#00B894", "Solar": "#F2A600", "Hidroeléctrica": "#257DE0", "Térmica": "#EE7FAC"}
 HORAS_BARRA_AGG = F("cmg_mes_barra", "cong_abs_prom", "agg", funcion=1)
 ANIOS = list(range(2020, 2027))
-RENOVABLES = ["Central nueva: Eolica", "Central nueva: Solar"]
+RENOVABLES = ["Eólica", "Solar"]
 m = L.m
 
 
@@ -348,16 +379,6 @@ def texto_rico(parrafos: list[list[tuple[str, str]]], alt: str) -> dict:
             "visualContainerObjects": L.contenedor(None, None, alt, borde=False, padding=0, fondo=None)}
 
 
-def panel_guia(secciones: list[tuple[str, str]], alt: str) -> dict:
-    """Tarjeta lateral con la guía para quien presenta: qué muestra, cómo leerlo, la cifra y la limitación."""
-    ps: list[tuple[str, str]] = []
-    for i, (h, p) in enumerate(secciones):
-        ps += [("h", h), ("nota" if h == "Limitación" else "p", p)]
-        if i < len(secciones) - 1:
-            ps.append(("nota", " "))
-    return L.texto(ps, alt, panel=True)
-
-
 def grafico_medidas(tipo: str, categoria: F, medidas: list[tuple[F, str]], **kw) -> dict:
     """Gráfico con varias medidas como series (p. ej. promedio frente a mediana), cada una con su color."""
     v = L.grafico(tipo, categoria, medidas[0][0], **kw)
@@ -383,17 +404,16 @@ def tabla_simple(campos: list[F], *, titulo: str, subtitulo: str, alt: str, orde
 def pagina_exploracion(cifras: dict) -> tuple[str, str, list]:
     v = [("titulo", (32, 24, 1000, 96), L.texto([
             ("titulo", "¿Dónde y cuándo se congestiona la red de transmisión?"),
-            ("subtitulo", "Costos marginales del COES cada 30 minutos, 2020–2026. Cuando una línea no da abasto, "
-                          "la energía barata queda atrapada y otras zonas pagan más. Filtra por año o corredor.")],
+            ("subtitulo", "Costos marginales del COES cada 30 minutos, enero de 2020 a noviembre de 2026")],
             "Título de la página")),
          ("anio", (1056, 24, 560, 96), slicer_anio()),
          ("corredor", (1640, 24, 248, 96), L.slicer(CORREDOR, "Corredor", "Dropdown", grupo="sg_corredor"))]
     kpis = [
-        (m("Horas con Congestión"), "Horas con congestión", "Medias horas con alguna barra congestionada (≥ 1 S/./MWh), sumadas", ROJO),
-        (m("Diferencia de Precio Max-Min"), "Brecha de precios (S/./MWh)", "Barra más cara menos la más barata, en el mismo instante", FOCO),
-        (m("CMg Lima"), "Costo marginal en Lima (S/./MWh)", "Promedio en Santa Rosa 220 kV, barra de referencia", FOCO),
-        (m("Fallas Red Troncal"), "Fallas en la red troncal", "Desconexiones y recierres de equipos de 220 kV o más", FOCO),
-        (m("Sobrecosto Norte (M S/)"), "Pagado de más por el norte (M S/)", "Estimado: congestión en Trujillo 220 kV × energía del norte", ROJO),
+        (m("Horas con Congestión"), "Horas con congestión", "Alguna barra con 1 S/./MWh o más", ROJO),
+        (m("Diferencia de Precio Max-Min"), "Brecha de precios (S/./MWh)", "Barra más cara menos la más barata", FOCO),
+        (m("CMg Lima"), "Costo marginal en Lima (S/./MWh)", "Promedio en Santa Rosa 220 kV", FOCO),
+        (m("Fallas Red Troncal"), "Fallas en la red troncal", "Equipos de 220 kV o más", FOCO),
+        (m("Sobrecosto Norte (M S/)"), "Pagado de más por el norte (M S/)", "Estimado con Trujillo 220 kV", ROJO),
     ]
     for i, (med, et, det, ac) in enumerate(kpis):
         v.append((f"kpi{i}", (32 + i * 376, 136, 352, 136), L.tarjeta(med, et, det, ac, f"KPI: {et}. {det}")))
@@ -404,27 +424,27 @@ def pagina_exploracion(cifras: dict) -> tuple[str, str, list]:
             eje_valor=True, orden=L.orden_por(INICIO_MES, desc=False),
             tooltips=[m("Diferencia de Precio Max-Min"), m("CMg Lima")],
             titulo="¿Está creciendo la congestión?",
-            subtitulo="Horas con congestión significativa por mes. Bajó en 2022–2023; en rojo, 2025–2026, cuando vuelve con fuerza.",
+            subtitulo="Horas con congestión por mes",
             alt="Columnas de horas con congestión por mes de 2020 a 2026; 2025 y 2026 en rojo.")),
         ("barras", (1144, 296, 744, 360), L.grafico(
             "barChart", BARRA, m("Intensidad Congestión Barra", "Congestión (S/./MWh)"), serie=CORREDOR,
             colores_serie=CORREDOR_COLOR, orden=L.orden_por(m("Intensidad Congestión Barra")),
-            filtros=[L.filtro_topn(BARRA, HORAS_BARRA_AGG, 12), L.filtro_valores(ES_CLAVE, [True])],
+            filtros=[L.filtro_topn(BARRA, HORAS_BARRA_AGG, 10), L.filtro_valores(ES_CLAVE, [True])],
             titulo="¿Qué barras clave se congestionan más?",
-            subtitulo="Cuánto mueve la congestión el precio de cada barra clave (S/./MWh, valor absoluto). Color = corredor.",
+            subtitulo="Congestión promedio (S/./MWh, valor absoluto)",
             alt="Barras horizontales de intensidad de congestión por barra clave, coloreadas por corredor.")),
         ("obras", (32, 680, 744, 368), L.grafico(
-            "columnChart", ANIO, m("MW Nuevos"), serie=TIPO_OBRA, colores_serie=COLOR_OBRA, con_etiquetas=False,
+            "columnChart", ANIO, m("MW Nuevos"), serie=TECNOLOGIA, colores_serie=COLOR_TEC, con_etiquetas=False,
             eje_valor=True, orden=L.orden_por(ANIO, desc=False), eje_categorico=True,
             filtros=[L.filtro_valores(ANIO, ANIOS)],
             titulo="¿Cuánta generación nueva entró a la red?",
-            subtitulo="MW de centrales que entraron en operación comercial, por año y tipo. Más eólica y solar "
-                      "que evacuar exige más transmisión.",
+            subtitulo="MW en operación comercial, por año y tipo",
             alt="Columnas apiladas de MW nuevos por año y tipo de central.")),
         ("calor", (800, 680, 1088, 368), L.matriz(
-            BARRA, HORA, m("Congestión por Hora"), ancho_col=36,
+            BARRA, HORA, m("Congestión por Hora"), relleno=2,
+            filtros=[L.filtro_topn(BARRA, HORAS_BARRA_AGG, 10), L.filtro_valores(ES_CLAVE, [True])],
             titulo="¿A qué hora del día aparece?",
-            subtitulo="Congestión promedio (S/./MWh, valor absoluto) por barra clave y hora. Más oscuro = más congestión.",
+            subtitulo="Congestión promedio (S/./MWh). Más oscuro = más congestión.",
             alt="Matriz de calor de congestión por barra clave y hora del día.")),
     ]
     return "exploracion", "1. Exploración", v
@@ -452,8 +472,8 @@ def pagina_detalle() -> tuple[str, str, list]:
          ("barra", (32, 136, 336, 912), slicer_barra("TRUJILLO 220"))]
     kpis = [(m("CMg Barra"), "Costo marginal (S/./MWh)", "Promedio de los meses del filtro", FOCO),
             (m("Congestión Barra"), "Componente de congestión (S/./MWh)", "Negativo = energía atrapada; positivo = paga más", ROJO),
-            (m("% Tiempo Congestión Barra"), "Tiempo con algo de congestión", "Medias horas con componente distinto de cero en esta barra", FOCO),
-            (m("Horas Congestión Barra"), "Horas con algo de congestión", "Cualquier componente ≠ 0; no comparable con Exploración (≥ 1 S/./MWh)", FOCO)]
+            (m("% Tiempo Congestión Barra"), "Tiempo con algo de congestión", "Medias horas con componente distinto de cero", FOCO),
+            (m("Horas Congestión Barra"), "Horas con algo de congestión", "Cuenta cualquier componente distinto de cero", FOCO)]
     for i, (med, et, det, ac) in enumerate(kpis):
         v.append((f"kpi{i}", (392 + i * 376, 136, 360, 136), L.tarjeta(med, et, det, ac, f"KPI: {et}. {det}")))
     v += [("linea", (392, 296, 1496, 352), L.grafico(
@@ -471,22 +491,40 @@ def pagina_detalle() -> tuple[str, str, list]:
 
 
 # ---------------------------------------------------------------- páginas de hallazgos (una por grupo)
-# Plantilla común: antetítulo + mensaje como título, 3 KPIs con barra de acento, gráfico principal, gráfico de
-# apoyo y, a la derecha, una guía para quien presenta (qué muestra, cómo leerlo, la cifra y la limitación).
-GRAF1, GRAF2 = (32, 296, 1232, 424), (32, 744, 1232, 304)
-PANEL_POS = (1288, 136, 600, 912)
+# Plantilla común: antetítulo + mensaje como título, 3 KPIs con barra de acento, gráfico principal y de apoyo a la
+# izquierda, y a la derecha dos gráficos que muestran el porqué (el guion de quien presenta vive en la guía .md).
+GRAF1, GRAF2 = (32, 296, 1136, 424), (32, 744, 1136, 304)
+LADO1, LADO2 = (1192, 296, 696, 424), (1192, 744, 696, 304)
 
 
 def hallazgo(n: int, clave: str, pestana: str, titulo: str, subtitulo: str, kpis: list, g1: dict, g2: dict,
-             guia: list[tuple[str, str]], kicker: str | None = None) -> tuple[str, str, list]:
+             lado: list[dict], kicker: str | None = None) -> tuple[str, str, list]:
     k = kicker or f"HALLAZGO {n} DE 5"
     v = [("titulo", (32, 24, 1856, 96), texto_rico(
             [[("k", k)], [("tb", titulo)], [("s", subtitulo)]], f"{k}: {titulo}"))]
     for i, card in enumerate(kpis):
-        v.append((f"kpi{i}", (32 + i * 416, 136, 400, 136), card))
-    v += [("g1", GRAF1, g1), ("g2", GRAF2, g2),
-          ("guia", PANEL_POS, panel_guia(guia, f"Guía de lectura del hallazgo {n}"))]
+        v.append((f"kpi{i}", (32 + i * 627, 136, 602, 136), card))
+    v += [("g1", GRAF1, g1), ("g2", GRAF2, g2)]
+    pos = [LADO1, LADO2] if len(lado) == 2 else [(1192, 296 + i * 256, 696, 240) for i in range(3)]
+    v += [(f"lado{i}", p, g) for i, (p, g) in enumerate(zip(pos, lado))]
     return clave, pestana, v
+
+
+def dispersion(detalle: F, x: F, y: F, serie: F, colores: dict, *, titulo: str, subtitulo: str, alt: str,
+               filtros: list[dict]) -> dict:
+    eje = dict(show=lit(True), fontSize=lit(10), labelColor=color(L.TXT2), showAxisTitle=lit(True),
+               titleFontSize=lit(10), titleColor=color(L.TXT2), gridlineShow=lit(True),
+               gridlineColor=color(L.BORDE), gridlineStyle=lit("solid"))
+    return {"visualType": "scatterChart",
+            "query": {"queryState": {"Category": {"projections": [detalle.proy()]}, "Series": {"projections": [serie.proy()]},
+                                     "X": {"projections": [x.proy()]}, "Y": {"projections": [y.proy()]}}},
+            "objects": {"categoryAxis": [props(**eje)], "valueAxis": [props(**eje)],
+                        "dataPoint": L.colores_por_valor(serie, colores),
+                        "bubbles": [props(bubbleSize=lit(-5))],
+                        "legend": [props(show=lit(True), position=lit("Top"), fontSize=lit(10),
+                                         labelColor=color(L.TXT2), showTitle=lit(False))]},
+            "visualContainerObjects": L.contenedor(titulo, subtitulo, alt),
+            "filterConfig": {"filters": filtros}}
 
 
 def anio_es(*anios: int) -> dict:
@@ -501,35 +539,34 @@ def pagina_fallas() -> tuple[str, str, list]:
                    colores_serie={"2020–2024": CONTEXTO, "2025–2026": ROJO}, con_etiquetas=False, eje_valor=True,
                    orden=L.orden_por(INICIO_MES, desc=False), filtros=[L.filtro_valores(ANIO, ANIOS)],
                    titulo="Horas con congestión por mes",
-                   subtitulo="El pico de 2026 es mayo–junio, cuando se saturó Carabayllo–Chimbote 500 kV. Datos hasta noviembre de 2026.",
+                   subtitulo="Enero de 2020 a noviembre de 2026",
                    alt="Columnas de horas con congestión por mes, 2020 a 2026; pico en mayo y junio de 2026.")
     g2 = L.grafico("columnChart", INICIO_MES, fallas, color_unico=FOCO, con_etiquetas=False, eje_valor=True,
-                   orden=L.orden_por(INICIO_MES, desc=False), filtros=[L.filtro_valores(ANIO, ANIOS)],
+                   orden=L.orden_por(INICIO_MES, desc=False),  # sin diciembre de 2026: aún no tiene precios finales
+                   filtros=[L.filtro_valores(ANIO, ANIOS), L.filtro_medida_min(m("CMg Lima"), 1)],
                    titulo="Fallas en la red troncal por mes (desconexiones y recierres, 220 kV o más)",
-                   subtitulo="Mismo eje de meses que arriba. En mayo–junio de 2026 hubo de las cifras más bajas del año.",
+                   subtitulo="Mismos meses que arriba",
                    alt="Columnas de fallas en la red troncal por mes, 2020 a 2026; en mayo y junio de 2026 son bajas.")
-    kpis = [kpi(fallas, "Fallas en la red troncal, may–jun 2026", "Los meses con más congestión de 2026", ROJO,
+    kpis = [kpi(fallas, "Fallas en la red troncal, may–jun 2026", "Los dos meses del pico de sobrecosto", ROJO,
                 anio_es(2026), L.filtro_valores(mes, [5, 6])),
             kpi(horas, "Horas con congestión, may–jun 2026", "Más de un tercio de todo 2026", FOCO,
                 anio_es(2026), L.filtro_valores(mes, [5, 6])),
             kpi(fallas, "Fallas en la red troncal, ene–feb 2026", "Más del triple que en mayo–junio", FOCO,
                 anio_es(2026), L.filtro_valores(mes, [1, 2]))]
-    guia = [("Qué muestra", "Responde la pregunta 4: si las fallas de las líneas grandes explican la congestión. "
-                            "Arriba, horas con congestión por mes; abajo, fallas en la red troncal en los mismos meses."),
-            ("Cómo leerlo", "Si las fallas causaran la congestión, las dos series subirían juntas. No pasa: el pico de "
-                            "congestión de mayo–junio de 2026 coincide con pocas fallas."),
-            ("La cifra para recordar", "27 fallas en mayo–junio de 2026 frente a 95 en enero–febrero. Mes a mes, la "
-                                       "correlación entre fallas y horas con congestión es prácticamente cero (0,02)."),
-            ("Para defenderlo", "Esto refuerza la historia: la congestión de 2026 no viene de líneas averiadas, sino de "
-                                "líneas que no alcanzan. Es un problema de capacidad, y la capacidad se resuelve "
-                                "construyendo transmisión."),
-            ("Limitación", "Cruce mensual, no media hora a media hora. Una falla puntual puede causar congestión de unas "
-                           "horas; eso no lo medimos. Lo que sí muestran los datos es que el pico de 2026 no se explica "
-                           "por más fallas.")]
+    lado = [
+        dispersion(INICIO_MES, fallas, horas, TRAMO, {"Los demás meses": CONTEXTO, "Mayo y junio de 2026": ROJO},
+                   titulo="Más fallas no es más congestión",
+                   subtitulo="Cada punto es un mes, 2020–2026. Correlación: 0,02.",
+                   alt="Dispersión de fallas y horas con congestión por mes; los puntos no siguen ninguna tendencia.",
+                   filtros=[L.filtro_valores(ANIO, ANIOS)]),
+        L.grafico("columnChart", MES_CORTO, fallas, color_unico=CONTEXTO, colores_categoria={"May": ROJO, "Jun": ROJO},
+                  orden=L.orden_por(MES_CORTO, desc=False), filtros=[anio_es(2026), L.filtro_valores(mes, list(range(1, 12)))],
+                  titulo="Fallas por mes en 2026", subtitulo="En rojo, los dos meses del pico de sobrecosto.",
+                  alt="Columnas de fallas en la red troncal por mes de 2026; mayo 15 y junio 12.")]
     return hallazgo(0, "fallas", "3. Fallas y congestión",
-                    "Las fallas no explican el pico de 2026: en sus meses más congestionados hubo pocas fallas en la red troncal",
+                    "Las fallas no explican el pico de 2026: en mayo y junio hubo pocas fallas en la red troncal",
                     "Horas con congestión y fallas en equipos de 220 kV o más, por mes, 2020–2026.",
-                    kpis, g1, g2, guia, kicker="EXPLORACIÓN · PREGUNTA 4")
+                    kpis, g1, g2, lado, kicker="EXPLORACIÓN · PREGUNTA 4")
 
 
 def pagina_h1() -> tuple[str, str, list]:
@@ -538,36 +575,37 @@ def pagina_h1() -> tuple[str, str, list]:
                    colores_categoria={a: ROJO for a in (2024, 2025, 2026)}, eje_categorico=True,
                    orden=L.orden_por(ANIO, desc=False), filtros=[L.filtro_valores(ANIO, ANIOS)],
                    titulo="¿Cuántas horas al año hubo congestión?",
-                   subtitulo="Horas con congestión significativa en algún punto de la red. En rojo, la segunda subida (2024–2026).",
+                   subtitulo="Horas con congestión en algún punto de la red",
                    alt="Columnas de horas con congestión por año, 2020 a 2026, con forma de U; 2024 a 2026 en rojo.")
     g2 = L.grafico("lineChart", ANIO, m("Intensidad Congestión Barra", "Intensidad (S/./MWh)"), serie=CORREDOR,
                    colores_serie={k: v for k, v in CORREDOR_COLOR.items() if k != "Otras barras"},
                    con_etiquetas=False, eje_valor=True, eje_categorico=True, orden=L.orden_por(ANIO, desc=False),
                    filtros=[L.filtro_valores(ANIO, ANIOS), L.filtro_valores(CORREDOR, ["Otras barras"], excluir=True)],
                    titulo="¿Dónde está la congestión ahora?",
-                   subtitulo="Intensidad promedio por corredor de la red troncal (S/./MWh, valor absoluto). El norte se dispara en 2026.",
+                   subtitulo="Intensidad promedio por corredor (S/./MWh, valor absoluto)",
                    alt="Líneas de intensidad de congestión por corredor troncal y año; el norte sube a 29 en 2026.")
     kpis = [kpi(horas, "Horas con congestión, 2020", "Sobre todo en zonas aisladas o regionales", FOCO, anio_es(2020)),
-            kpi(horas, "El piso: horas en 2023", "El año con menos congestión del periodo", FOCO, anio_es(2023)),
+            kpi(horas, "Horas con congestión, 2023", "Con 2022 (324 horas), el piso del periodo", FOCO, anio_es(2023)),
             kpi(horas, "Horas con congestión, 2026", "Enero a noviembre: casi el triple que en 2023", ROJO, anio_es(2026))]
-    guia = [("Qué muestra", "Cuántas horas al año la red de transmisión no pudo mover toda la energía barata hacia "
-                            "donde se necesitaba. Cada media hora se marca si alguna barra tuvo congestión."),
-            ("Cómo leerlo", "Arriba, columnas altas = más horas con congestión. La forma de U dice que el problema "
-                            "no es nuevo, pero volvió. Abajo, cada línea es un corredor de la red troncal: cuanto "
-                            "más alta, más separa la congestión el precio de esa zona del resto."),
-            ("La cifra para recordar", "1 030 horas en 2026 (enero a noviembre) frente a 373 en 2023. En 2020–2021 "
-                                       "la congestión estaba en sistemas aislados (Aguaytía, Alto La Luna); desde 2024 "
-                                       "está en la red troncal: Huanza y Planicie (Lima), Ica y Punta Lomitas, "
-                                       "La Niña 500 kV y Agrolmos (norte)."),
-            ("Para defenderlo", "Si preguntan por qué bajó en 2022–2023: el proyecto no analizó esa causa. Lo que "
-                                "sí muestran los datos es dónde está la subida reciente: en las líneas que abastecen "
-                                "a Lima y al norte, no en redes pequeñas. Eso la hace más cara para todos."),
-            ("Limitación", "«Congestión significativa» = alguna barra con componente de congestión de al menos "
-                           "1 S/./MWh en esa media hora. Con otro umbral cambian las horas, no la forma de la curva.")]
+    g_red = L.grafico("columnChart", ANIO, m("Horas por Tipo de Red", "Horas"), serie=RED,
+                      colores_serie={"Redes locales": CONTEXTO, "Red troncal (220 kV o más)": ROJO}, eje_categorico=True,
+                      orden=L.orden_por(ANIO, desc=False), filtros=[L.filtro_valores(ANIO, ANIOS)],
+                      titulo="Antes, redes locales; ahora, la red troncal",
+                      subtitulo="Horas con congestión según dónde estaba la barra más afectada.",
+                      alt="Columnas apiladas por año: en 2020, 271 horas en red troncal; en 2026, 620.")
+    g_bar = L.grafico("barChart", F("congestion_red", "barra", nombre="Barra"), m("Horas por Tipo de Red", "Horas"), serie=RED,
+                      colores_serie={"Redes locales": CONTEXTO, "Red troncal (220 kV o más)": ROJO},
+                      orden=L.orden_por(m("Horas por Tipo de Red")),
+                      filtros=[anio_es(2025, 2026), L.filtro_topn(F("congestion_red", "barra"),
+                                                                  F("congestion_red", "horas", "agg", funcion=0), 7)],
+                      titulo="Las barras más afectadas en 2025–2026", subtitulo="Horas en que fue la más afectada del país.",
+                      alt="Barras horizontales con las barras más afectadas en 2025 y 2026.")
+    g_bar["objects"]["legend"] = [props(show=lit(False))]
+    lado = [g_red, g_bar]
     return hallazgo(1, "h1", "H1 · La U de la congestión",
                     "La congestión dibuja una U: bajó en 2022–2023 y desde 2024 vuelve, ahora en la red troncal",
                     "Horas del año en que alguna barra del país tuvo congestión significativa (≥ 1 S/./MWh). 2026 cubre enero a noviembre.",
-                    kpis, g1, g2, guia)
+                    kpis, g1, g2, lado)
 
 
 def pagina_h2(c: dict) -> tuple[str, str, list]:
@@ -576,16 +614,14 @@ def pagina_h2(c: dict) -> tuple[str, str, list]:
                    eje_categorico=True, con_etiquetas=False, orden=L.orden_por(ANIO, desc=False),
                    filtros=[L.filtro_valores(ANIO, ANIOS)],
                    titulo="¿Quién paga la congestión?",
-                   subtitulo="Sobrecosto estimado por año y zona (millones de soles). Bajo cero: la zona pagó menos "
-                             "porque su energía barata quedó atrapada.",
+                   subtitulo="Sobrecosto estimado por año y zona (millones de soles). Bajo cero = la zona pagó menos.",
                    alt="Columnas agrupadas de sobrecosto por año para norte, centro y sur; el norte llega a 298 millones en 2026.")
     g2 = L.grafico("columnChart", FECHA_MES_COSTO, costo, serie=PERIODO_COSTO,
                    colores_serie={"2020–2025": CONTEXTO, "2026": ROJO}, con_etiquetas=False, eje_valor=True,
                    orden=L.orden_por(FECHA_MES_COSTO, desc=False),
                    filtros=[L.filtro_valores(ZONA, ["Norte"]), anio_es(2025, 2026)],
                    titulo="¿Cuándo se disparó en el norte?",
-                   subtitulo=f"Norte, mes a mes 2025–2026. Mayo y junio de 2026 suman S/ {c['norte_mayjun']:.0f} M: "
-                             "se saturó el enlace Carabayllo–Chimbote 500 kV.",
+                   subtitulo=f"Millones de soles por mes. Mayo y junio de 2026 suman S/ {c['norte_mayjun']:.0f} M.",
                    alt="Columnas mensuales del sobrecosto del norte en 2025 y 2026, con picos en mayo y junio de 2026.")
     g2["objects"]["legend"] = [props(show=lit(False))]
     kpis = [kpi(costo, "Norte, 2026 (millones S/)", "8,5 veces lo de 2025", ROJO,
@@ -594,21 +630,25 @@ def pagina_h2(c: dict) -> tuple[str, str, list]:
                 L.filtro_valores(ZONA, ["Norte"]), anio_es(2025)),
             kpi(costo, "Centro, 2026 (millones S/)", "Negativo: energía barata que no pudo salir al norte", FOCO,
                 L.filtro_valores(ZONA, ["Centro"]), anio_es(2026))]
-    guia = [("Qué muestra", "Cuánto pagó de más (o de menos) la demanda de cada zona por la congestión. Cuando la "
-                            "línea al norte se llena, el norte compra energía más cara que la que sobra en el centro y el sur."),
-            ("Cómo leerlo", "Arriba, una barra por zona y año: rojo = norte. Las barras bajo cero (centro y sur) no "
-                            "son un ahorro sano: es energía barata que no pudo salir. Abajo, el detalle mensual del norte."),
-            ("La cifra para recordar", f"S/ {c['norte_2026']:.0f} millones para el norte en 2026, frente a "
-                                       f"S/ {c['norte_2025']:.0f} M en 2025. S/ {c['norte_mayjun']:.0f} M solo en mayo "
-                                       "y junio, cuando el MINEM dictó medidas temporales."),
-            ("Para defenderlo", "La congestión no solo encarece: parte al país en zonas con precios distintos. El "
-                                "mismo kWh vale distinto en Trujillo y en Lima mientras la línea esté llena."),
-            ("Limitación", "Estimación propia, no cifra oficial del COES: componente de congestión promedio por mes y "
-                           "hora en una barra representativa (Trujillo, Santa Rosa, Socabaya 220 kV) × energía de la zona.")]
+    reps = ["TRUJILLO 220", "SANTA ROSA 220", "SOCABAYA 220"]
+    g_par = L.grafico("lineChart", INICIO_MES, m("Congestión Barra", "Congestión (S/./MWh)"), serie=BARRA,
+                      colores_serie=dict(zip(reps, (ZONA_COLOR["Norte"], ZONA_COLOR["Centro"], ZONA_COLOR["Sur"]))),
+                      con_etiquetas=False, eje_valor=True, orden=L.orden_por(INICIO_MES, desc=False),
+                      filtros=[L.filtro_valores(BARRA, reps), anio_es(2025, 2026)],
+                      titulo="La misma línea llena, vista desde los dos lados",
+                      subtitulo="Componente de congestión (S/./MWh): norte (Trujillo), centro (Santa Rosa) y sur (Socabaya).",
+                      alt="Líneas mensuales 2025–2026: en mayo de 2026 Trujillo sube a 164 y Santa Rosa y Socabaya bajan a -29.")
+    g_lin = L.grafico("barChart", LINEA, m("Horas Línea Congestionada", "Horas"), color_unico=CONTEXTO,
+                      colores_categoria={"Carabayllo–Chimbote 500 kV": ROJO},
+                      orden=L.orden_por(m("Horas Línea Congestionada")),
+                      filtros=[anio_es(2026), L.filtro_topn(LINEA, F("lineas", "horas", "agg", funcion=0), 6)],
+                      titulo="La línea que más se llenó en 2026", subtitulo="Horas con congestión registradas por el COES.",
+                      alt="Barras horizontales: Carabayllo–Chimbote 500 kV, 446 horas, la línea más congestionada de 2026.")
+    lado = [g_par, g_lin]
     return hallazgo(2, "h2", "H2 · El costo del norte",
                     f"En 2026 la congestión le costó a la demanda del norte unos S/ {c['norte_2026']:.0f} millones",
                     "Sobrecosto estimado por zona: componente de congestión en una barra representativa × energía consumida. "
-                    "Negativo = la zona pagó menos.", kpis, g1, g2, guia)
+                    "Negativo = la zona pagó menos.", kpis, g1, g2, lado)
 
 
 def pagina_h3(c: dict) -> tuple[str, str, list]:
@@ -618,43 +658,43 @@ def pagina_h3(c: dict) -> tuple[str, str, list]:
                          eje_valor=True, con_etiquetas=True, orden=L.orden_por(ANIO, desc=False),
                          filtros=[L.filtro_valores(ANIO, ANIOS)],
                          titulo="¿El precio se separa todo el tiempo o solo a ratos?",
-                         subtitulo="Brecha entre la barra más cara y la más barata (S/./MWh). Si el promedio sube mucho "
-                                   "más que la mediana, la culpa es de pocos episodios muy fuertes.",
+                         subtitulo="Brecha entre la barra más cara y la más barata (S/./MWh)",
                          alt="Columnas agrupadas por año de la brecha promedio y la brecha mediana; en 2026 el promedio es 141 y la mediana 46.")
     g2 = L.grafico("columnChart", INICIO_MES, prom, serie=PERIODO,
                    colores_serie={"2020–2024": CONTEXTO, "2025–2026": ROJO}, con_etiquetas=False, eje_valor=True,
                    orden=L.orden_por(INICIO_MES, desc=False), filtros=[L.filtro_valores(ANIO, ANIOS)],
                    titulo="¿Cuándo ocurren esos episodios?",
-                   subtitulo="Brecha promedio por mes. Los picos son meses con unas pocas medias horas de precios extremos.",
+                   subtitulo="Brecha promedio por mes (S/./MWh)",
                    alt="Columnas mensuales de la brecha promedio de precios, 2020 a 2026.")
     g2["objects"]["legend"] = [props(show=lit(False))]
     kpis = [kpi(prom, "Brecha promedio 2026 (S/./MWh)", f"{c['veces']:.1f}".replace(".", ",") + " veces el promedio de 2021–2024",
                 ROJO, anio_es(2026)),
             kpi(med, "Brecha mediana 2026 (S/./MWh)", "No es récord: en 2023 fue 73", FOCO, anio_es(2026)),
             kpi(prom, "Brecha promedio 2021–2024", "La referencia de años «normales»", FOCO, anio_es(2021, 2022, 2023, 2024))]
-    guia = [("Qué muestra", "En cada media hora se compara la barra más cara del país con la más barata. Sin "
-                            "congestión, todas tendrían casi el mismo precio; la diferencia mide cuánto se separan."),
-            ("Cómo leerlo", "Rojo = promedio; gris = mediana (el valor del medio). En 2026 el promedio salta y la "
-                            "mediana no: el país no está separado todo el tiempo, sino en episodios cortos y muy fuertes."),
-            ("La cifra para recordar", "141 S/./MWh de brecha promedio en 2026 frente a 25–86 en 2021–2025; la "
-                                       "mediana de 2026 es 46, menor que la de 2023."),
-            ("Para defenderlo", "Un dato curioso: en 2022–2023 un subsistema aislado de 60 kV en Nazca (Coracora, "
-                                "Llipata) llegó a precios cercanos a 1 000 S/./MWh todo el mes. Por eso la historia "
-                                "principal se cuenta con el sobrecosto del norte y no con la brecha."),
-            ("Limitación", "La brecha mezcla barras de 220–500 kV con redes locales pequeñas; sirve para ver "
-                           "episodios, no para medir cuánto pagó cada zona.")]
+    g_cal = L.matriz(ANIO, MES_CORTO, m("Diferencia de Precio Max-Min", "Brecha"), relleno=8,
+                     titulo="Los episodios, mes por mes", subtitulo="Brecha promedio (S/./MWh). Más oscuro = más brecha.",
+                     alt="Mapa de calor de la brecha por año y mes; destacan diciembre de 2022 y marzo y mayo de 2026.",
+                     filtros=[L.filtro_valores(ANIO, ANIOS)])
+    casos = ["CORACORA 60", "LLIPATA 60", "SANTA ROSA 220"]
+    g_naz = L.grafico("barChart", BARRA, m("CMg Barra", "Costo marginal"), color_unico=CONTEXTO,
+                      colores_categoria={"CORACORA 60": ROJO, "LLIPATA 60": ROJO}, orden=L.orden_por(m("CMg Barra")),
+                      filtros=[L.filtro_valores(BARRA, casos), anio_es(2022)],
+                      titulo="Un caso extremo: Nazca, 2022",
+                      subtitulo="Costo marginal promedio (S/./MWh) en dos barras de 60 kV, frente a Lima (Santa Rosa).",
+                      alt="Barras: Coracora y Llipata superan 1 000 S/./MWh en 2022; Santa Rosa, 144.")
+    lado = [g_cal, g_naz]
     return hallazgo(3, "h3", "H3 · La brecha de precios",
                     "La brecha de precios entre zonas se dispara por episodios extremos, no por un alza pareja",
                     "Diferencia, en el mismo instante, entre la barra más cara y la más barata del país (S/./MWh): promedio frente a mediana.",
-                    kpis, g1, g2, guia)
+                    kpis, g1, g2, lado)
 
 
 def pagina_h4() -> tuple[str, str, list]:
-    g1 = L.grafico("columnChart", ANIO, m("MW Nuevos", "MW nuevos"), serie=TIPO_OBRA, colores_serie=COLOR_OBRA,
+    g1 = L.grafico("columnChart", ANIO, m("MW Nuevos", "MW nuevos"), serie=TECNOLOGIA, colores_serie=COLOR_TEC,
                    con_etiquetas=False, eje_valor=True, eje_categorico=True, orden=L.orden_por(ANIO, desc=False),
                    filtros=[L.filtro_valores(ANIO, ANIOS)],
                    titulo="¿Cuánta generación nueva entró a la red?",
-                   subtitulo="MW de centrales que entraron en operación comercial, por año y tipo. Verde = eólica, amarillo = solar.",
+                   subtitulo="MW en operación comercial, por año y tipo",
                    alt="Columnas apiladas de MW nuevos por año y tipo de central; crecen la eólica en 2023–2024 y la solar en 2024–2026.")
     g2 = tabla_simple([FECHA_OBRA, TIPO_OBRA, NOMBRE_OBRA], titulo="¿Llegaron a tiempo las obras clave?",
                       subtitulo="Fechas previstas (contratos y Plan de Transmisión) frente a lo que pasó.",
@@ -662,26 +702,28 @@ def pagina_h4() -> tuple[str, str, list]:
                       orden=L.orden_por(FECHA_OBRA, desc=False),
                       filtros=[L.filtro_valores(TIPO_OBRA, ["Obra planificada", "Obra con retraso"])])
     kpis = [kpi(m("MW Nuevos"), "MW eólicos y solares nuevos, 2023–2026", "Energía que hay que llevar a Lima y al norte",
-                FOCO, L.filtro_valores(TIPO_OBRA, RENOVABLES), anio_es(2023, 2024, 2025, 2026)),
+                FOCO, L.filtro_valores(TECNOLOGIA, RENOVABLES), anio_es(2023, 2024, 2025, 2026)),
             kpi(m("Obras de 500 kV"), "Obras de 500 kV integradas, 2023–2026", "Las líneas grandes que mueven energía entre zonas",
                 FOCO, anio_es(2023, 2024, 2025, 2026)),
             kpi(m("Retraso COYA (meses)"), "Meses de retraso del enlace COYA 500 kV", "Previsto para nov-2021; operó en jul-2023", ROJO)]
-    guia = [("Qué muestra", "Arriba, la potencia de las centrales nuevas que entraron cada año. Abajo, las obras de "
-                            "transmisión clave con su fecha prevista y lo que pasó."),
-            ("Cómo leerlo", "Cada megavatio nuevo de viento o sol en la costa necesita líneas para llegar a los centros "
-                            "de consumo. Si las centrales llegan antes que las líneas, la energía queda atrapada: eso "
-                            "es la congestión."),
-            ("La cifra para recordar", "296 MW eólicos en 2023 y 442 en 2024; 196 MW solares en 2024, 457 en 2025 y "
-                                       "157 en 2026. El enlace COYA 500 kV llegó unos 20 meses tarde y las líneas de "
-                                       "500 kV al norte, previstas para 2026, siguen en obra."),
-            ("Para defenderlo", "No decimos que las renovables sean el problema: el problema es que la red no creció "
-                                "al mismo ritmo. Por eso la recomendación es acelerar la transmisión, no frenar la generación."),
-            ("Limitación", "Las fechas previstas vienen de contratos y prensa especializada y solo están para las obras "
-                           "clave (ver docs/fuentes.md).")]
+    g_acu = L.grafico("columnChart", ANIO, m("MW Renovables Acumulados", "MW acumulados"), color_unico=FOCO,
+                      eje_categorico=True, orden=L.orden_por(ANIO, desc=False), filtros=[anio_es(2023, 2024, 2025, 2026)],
+                      titulo="Eólica y solar nuevas, acumuladas",
+                      subtitulo="MW que entraron desde 2023.",
+                      alt="Columnas: 296 MW en 2023, 934 en 2024, 1 391 en 2025 y 1 548 en 2026.")
+    g_coya = grafico_medidas("barChart", F("obras", "empresa", nombre="Obra"),
+                             [(m("Plazo COYA (meses)", "Plazo del contrato"), CONTEXTO), (m("Retraso COYA (meses)", "Retraso"), ROJO)],
+                             titulo="Enlace COYA 500 kV: 46 meses que fueron 66",
+                             subtitulo="Meses desde la firma del contrato (enero de 2018) hasta que operó (julio de 2023).",
+                             alt="Barra apilada: 46 meses de plazo y 20 de retraso.",
+                             filtros=[L.filtro_valores(TIPO_OBRA, ["Obra con retraso"])])
+    g_coya["objects"]["categoryAxis"] = [props(show=lit(False))]
+    g_coya["objects"]["labels"] = [props(show=lit(True), fontSize=lit(14), color=color(L.TXT1))]
+    lado = [g_acu, g_coya]
     return hallazgo(4, "h4", "H4 · Renovables vs. red",
                     "La generación renovable creció más rápido que la red que debe llevar esa energía",
                     "Centrales nuevas por año y tipo (lista de operación comercial del COES) frente a las obras de transmisión clave y sus fechas.",
-                    kpis, g1, g2, guia)
+                    kpis, g1, g2, lado)
 
 
 def pagina_h5() -> tuple[str, str, list]:
@@ -694,27 +736,24 @@ def pagina_h5() -> tuple[str, str, list]:
     g2 = L.grafico("lineChart", INICIO_MES, cmg, color_unico=FOCO, con_etiquetas=False, eje_valor=True,
                    orden=L.orden_por(INICIO_MES, desc=False), filtros=[L.filtro_valores(ANIO, ANIOS)],
                    titulo="Mes a mes",
-                   subtitulo="Con energía cara (2022–2023 y 2026), un mismo nivel de congestión cuesta más soles.",
+                   subtitulo="Costo marginal promedio por mes (S/./MWh)",
                    alt="Línea mensual del costo marginal en Lima, 2020 a 2026.")
     kpis = [kpi(cmg, "Costo marginal en Lima, 2020", "El más bajo del periodo (S/./MWh)", FOCO, anio_es(2020)),
             kpi(cmg, "Costo marginal en Lima, 2023", "El más alto: unas 8 veces 2020", FOCO, anio_es(2023)),
             kpi(cmg, "Costo marginal en Lima, 2026", "Enero a noviembre: casi tan alto como 2023", ROJO, anio_es(2026))]
-    guia = [("Qué muestra", "El precio de referencia de la energía en Lima, que funciona como «precio base» del sistema."),
-            ("Cómo leerlo", "El sobrecosto de la congestión se mide en soles. Si la energía es cara, el mismo "
-                            "problema físico cuesta más dinero. Por eso hay que mirar este nivel antes de comparar años."),
-            ("La cifra para recordar", "34 S/./MWh en 2020, 69 en 2021, 144 en 2022, 273 en 2023, 114 en 2024, "
-                                       "101 en 2025 y 259 en 2026 (enero a noviembre). findings.md da 1 más en "
-                                       "algunos años porque promedia medias horas y no meses."),
-            ("Para defenderlo", "Las horas con congestión (H1) y la intensidad en el norte subieron de verdad: el "
-                                "problema es físico. Pero en un año de energía cara las diferencias de precio entre "
-                                "zonas suelen ser mayores, así que conviene comparar el sobrecosto de 2026 con 2023, "
-                                "otro año caro, y no solo con 2025."),
-            ("Limitación", "No analizamos las causas del nivel de precios (lluvias y caudales de los ríos, precio "
-                           "del gas, combustibles). Es contexto, no una conclusión del proyecto.")]
+    def par(medida: F, titulo: str, sub: str, alt: str, *extra: dict) -> dict:
+        return L.grafico("barChart", ANIO, medida, color_unico=CONTEXTO, colores_categoria={2026: ROJO}, eje_categorico=True,
+                         orden=L.orden_por(ANIO, desc=False), filtros=[anio_es(2023, 2026), *extra],
+                         titulo=titulo, subtitulo=sub, alt=alt)
+    lado = [par(cmg, "Costo marginal en Lima (S/./MWh)", "Parecido en los dos años", "Barras: 273 en 2023 y 259 en 2026."),
+            par(m("Horas con Congestión"), "Horas con congestión", "Casi el triple",
+                "Barras: 373 horas en 2023 y 1 030 en 2026."),
+            par(m("Sobrecosto Norte (M S/)"), "Sobrecosto del norte (millones S/)", "Unas 24 veces más",
+                "Barras: 12 millones en 2023 y 298 en 2026.")]
     return hallazgo(5, "h5", "H5 · El precio de referencia",
                     "El precio de la energía cambia mucho de un año a otro: hay que comparar sobrecostos con cuidado",
                     "Costo marginal promedio en Santa Rosa 220 kV (Lima), la barra de referencia del sistema (S/./MWh).",
-                    kpis, g1, g2, guia)
+                    kpis, g1, g2, lado)
 
 
 # ---------------------------------------------------------------- Cierre (storytelling)
@@ -725,35 +764,33 @@ def pagina_historia(c: dict) -> tuple[str, str, list]:
                           ("tr", f"S/ {c['norte_2026']:.0f} millones"),
                           ("t", ", " + f"{c['veces_norte']:.1f}".replace(".", ",") + " veces más que en 2025")]],
                         "Título con el mensaje y la acción.")
-    lado = texto_rico([
-        [("p", "Sobrecosto estimado para la demanda del norte por la congestión:")],
-        [("cifra", f"S/ {c['norte_2026']:.0f} M "), ("p", f"en 2026, frente a S/ {c['norte_2025']:.0f} M en 2025.")],
-        [("p", " ")],
-        [("p", "Solo en mayo y junio de 2026, cuando se saturó el enlace Carabayllo–Chimbote 500 kV:")],
-        [("cifra", f"S/ {c['norte_mayjun']:.0f} M")],
-        [("p", " ")],
-        [("pb", "La red no siguió el ritmo: "), ("p", "por episodios extremos de congestión, la brecha promedio de precios entre zonas fue " +
-            f"{c['veces']:.1f}".replace(".", ",") + " veces la de 2021–2024. Las líneas de 500 kV hacia el norte, previstas para 2026 en el Plan de "
-            "Transmisión, siguen en obra; el enlace COYA 500 kV llegó unos 20 meses tarde.")],
-        [("p", " ")],
-        [("n", "Estimado: componente de congestión en Trujillo 220 kV × energía del área norte (COES). "
-               "No es una cifra oficial.")],
-    ], "Panel lateral con las cifras clave.")
-    lado["visualContainerObjects"] = L.contenedor(None, None, "Panel lateral con las cifras clave.", padding=24)
+    norte = m("Sobrecosto Norte (M S/)")
+    tarjetas = [
+        kpi(norte, "Sobrecosto del norte, 2026 (millones S/)", f"En 2025 fueron S/ {c['norte_2025']:.0f} M", ROJO, anio_es(2026)),
+        kpi(norte, "Solo mayo y junio de 2026 (millones S/)", "Se saturó Carabayllo–Chimbote 500 kV", ROJO,
+            anio_es(2026), L.filtro_valores(F("dim_fecha", "Mes"), [5, 6])),
+        kpi(m("Retraso COYA (meses)"), "Meses de retraso del enlace COYA 500 kV",
+            "Las líneas de 500 kV al norte, previstas para 2026, siguen en obra", FOCO)]
+    for t in tarjetas:
+        t["objects"]["value"][0]["properties"]["fontSize"] = lit(44)
+        t["visualContainerObjects"]["padding"] = [props(top=lit(20), bottom=lit(20), left=lit(20), right=lit(20))]
+    for t in tarjetas[:2]:
+        t["objects"]["value"][0]["properties"]["fontColor"] = color(ROJO_TXT)
     chart = L.grafico("columnChart", FECHA_MES_COSTO, m("Sobrecosto Congestión (M S/)", "Sobrecosto (millones S/)"),
                       serie=PERIODO_COSTO, colores_serie={"2020–2025": CONTEXTO, "2026": ROJO}, con_etiquetas=False,
                       eje_valor=True, orden=L.orden_por(FECHA_MES_COSTO, desc=False),
                       filtros=[L.filtro_valores(ZONA, ["Norte"])],
                       titulo="Sobrecosto mensual por congestión para la demanda del norte (millones S/)",
-                      subtitulo="2020–2026. En rojo, 2026.", alt="Columnas por mes del sobrecosto estimado de la congestión para el norte, "
+                      subtitulo="2020–2026. Estimado: congestión en Trujillo 220 kV × energía del área norte. No es cifra oficial.", alt="Columnas por mes del sobrecosto estimado de la congestión para el norte, "
                                                                "2020-2026; en rojo 2026, con un pico en mayo y junio.")
     chart["objects"]["legend"] = [props(show=lit(False))]
     nota = texto_rico([[("pb", "May–jun 2026: "), ("p", "se satura Carabayllo–Chimbote 500 kV; el MINEM dicta medidas temporales")]],
                       "Anotación del pico de mayo y junio de 2026")
+    nota["visualContainerObjects"]["background"] = [props(show=lit(True), color=color("#FFFFFF"), transparency=lit(0))]
     v = [("titulo", (48, 32, 1824, 104), titulo),
-         ("lado", (48, 160, 536, 888), lado),
+         *[(f"cifra{i}", (48, 160 + i * 304, 536, 280), t) for i, t in enumerate(tarjetas)],
          ("grafico", (608, 160, 1264, 888), chart),
-         ("nota1", (1216, 264, 424, 72), nota)]
+         ("nota1", (1200, 252, 448, 68), nota)]
     return "historia", "Cierre · Recomendación", v
 
 
